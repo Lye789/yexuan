@@ -1,0 +1,20 @@
+const { chromium } = require('playwright-core'); const path=require('path'); const {pathToFileURL}=require('url');
+(async()=>{
+ const url=pathToFileURL(path.join(__dirname,'..','夜暄.html')).href;
+ const b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const p=await b.newPage({viewport:{width:1440,height:1000}});
+ await p.goto(url,{waitUntil:'load'}); await p.waitForTimeout(400);
+ await p.click('input[name="zyMode"][value="time"]',{force:true}); await p.waitForTimeout(200);
+ await p.screenshot({path:path.join(__dirname,'shots','i-zy-time-panel.png'), clip:{x:140,y:130,width:400,height:640}});
+ await p.click('.tab[data-view="liuyao"]'); await p.waitForTimeout(200);
+ await p.click('input[name="lyMode"][value="time"]',{force:true}); await p.waitForTimeout(200);
+ await p.screenshot({path:path.join(__dirname,'shots','i-ly-time-panel.png'), clip:{x:140,y:130,width:400,height:600}});
+ const m=await b.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2});
+ await m.goto(url,{waitUntil:'load'}); await m.waitForTimeout(400);
+ await m.click('#zyAutoBtn'); await m.waitForTimeout(600);
+ console.log('mobile zy overflow:', await m.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth})));
+ const m2=await b.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2});
+ await m2.goto(url+'#liuyao',{waitUntil:'load'}); await m2.waitForTimeout(500);
+ console.log('mobile ly overflow:', await m2.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth})));
+ await b.close();
+})();

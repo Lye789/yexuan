@@ -1,0 +1,13 @@
+{
+  "name": "yexuan",
+  "productName": "夜暄",
+  "version": "1.2.0",
+  "description": "夜暄 · 传统术数排盘（周易 / 六爻 / 梅花 / 奇门 / 八字）",
+  "main": "main.js",
+  "private": true,
+  "author": "夜暄",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^31.7.7"
+  }
+}

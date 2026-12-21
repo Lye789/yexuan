@@ -1,0 +1,19 @@
+# 不入库：内部资料与本地生成物
+backup/
+audit/
+research/
+.workbuddy/
+
+# 测试与依赖
+test/shots/
+test/node_modules/
+node_modules/
+
+# 桌面版构建产物（安装包从官网下载）
+desktop/node_modules/
+desktop/out/
+desktop/release*/
+package-lock.json
+
+# 站点下载包
+site/download/

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜暄 · 周易卦象文化解读 — 官方网站</title>
+<meta name="description" content="夜暄：离线可用的周易卦象文化解读软件。周易占筮、六爻纳甲、梅花易数、奇门遁甲、八字命盘、六十四卦典，配《周易》经传原文与本站原创白话；页头还有 520 句「每日文案」。提供 Windows 桌面版下载与网页版在线使用，仅供文化参考与娱乐体验。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="夜暄 · 周易卦象文化解读">
+<meta property="og:description" content="周易 · 六爻 · 梅花 · 奇门 · 八字 · 卦典，一款离线可用的周易卦象文化解读软件，供思维参考与娱乐体验，附 520 句每日文案。">
+<meta property="og:image" content="assets/icon-512.png">
+<style>
+:root{
+  --bg:#090619; --bg2:#140c31; --ink:#f6f0fb; --muted:#bdb1d2; --dim:#9085ab;
+  --gold:#ffd9b5; --gold2:#ffc79a; --rose:#ff9fbe; --rose2:#ff7fa8; --violet:#b79cff;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 640px at 82% -8%, rgba(255,118,170,.30), transparent 62%),
+    radial-gradient(980px 680px at 0% 6%, rgba(122,90,255,.32), transparent 62%),
+    radial-gradient(1100px 760px at 50% 104%, rgba(255,132,120,.20), transparent 60%),
+    linear-gradient(180deg,#090619 0%, #140c31 34%, #231040 64%, #39114f 100%);
+  background-attachment:fixed;}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(255,143,176,.35)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky::before,.sky::after{content:"";position:absolute;inset:-20%;background-repeat:repeat;background-size:520px 520px;opacity:.55}
+.sky::before{background-image:
+  radial-gradient(1.4px 1.4px at 40px 60px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 180px 140px,#ffe6f4 50%,transparent 51%),
+  radial-gradient(1.8px 1.8px at 320px 40px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 470px 220px,#e8dcff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 90px 300px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 260px 420px,#ffe0ee 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 420px 380px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 500px 90px,#f2eaff 50%,transparent 51%);
+  animation:twinkle 7s ease-in-out infinite alternate}
+.sky::after{background-size:680px 680px;background-position:140px 90px;opacity:.4;animation:twinkle 9s ease-in-out -3s infinite alternate-reverse;background-image:
+  radial-gradient(1.2px 1.2px at 80px 120px,#fff 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 300px 260px,#ffe9f2 50%,transparent 51%),
+  radial-gradient(1px 1px at 520px 120px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 620px 420px,#e6dcff 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 200px 540px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 420px 600px,#ffe2ee 50%,transparent 51%)}
+@keyframes twinkle{from{opacity:.25}to{opacity:.7}}
+main,header.nav,footer{position:relative;z-index:1}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(9,6,25,.55);border-bottom:1px solid transparent;transition:.25s}
+.nav.scrolled{background:rgba(9,6,25,.82);border-bottom-color:var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.seal{width:42px;height:42px;border-radius:11px;overflow:hidden;flex:none;line-height:0;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,232,220,.16)}
+.seal svg{width:100%;height:100%;display:block}
+.seal img,.seal-big img{width:100%;height:100%;display:block}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:3px;font-weight:700;display:block;line-height:1.15}
+.brand small{display:block;font-size:11px;letter-spacing:3px;color:var(--dim);line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--muted)}
+.nav-links a{transition:.2s;position:relative}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,190,210,.45);color:var(--gold);font-size:14px;transition:.2s;white-space:nowrap}
+.nav-cta:hover{background:rgba(255,170,200,.14);border-color:rgba(255,190,210,.8)}
+
+/* ---------- 通用 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:4px;color:var(--rose);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rose))}
+h2.sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,42px);letter-spacing:2px;line-height:1.3;margin:14px 0 14px;
+  background:linear-gradient(100deg,#fff6ec 0%,#ffe0c8 45%,#ffb3c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:16px;max-width:660px}
+.sec{padding:92px 0 12px}
+.sec-head{margin-bottom:44px}
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+.badge{display:inline-block;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:6px;background:linear-gradient(135deg,#e0524a,#c33a34);color:#fff6ee;letter-spacing:1.5px;vertical-align:2px;font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:74px 0 40px}
+.hero-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font-size:13px;color:var(--muted);letter-spacing:1px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(64px,8vw,104px);line-height:1.02;letter-spacing:10px;margin:26px 0 6px;
+  background:linear-gradient(120deg,#fffaf2 0%,#ffe3c9 40%,#ffb2c6 78%,#d9b3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 30px rgba(255,140,180,.25))}
+.hero-sub{font-family:var(--serif);font-size:clamp(17px,1.7vw,21px);letter-spacing:3px;color:var(--gold);margin-bottom:20px}
+.hero p.desc{color:var(--muted);font-size:16px;max-width:520px;margin-bottom:32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:13px;border-radius:16px;padding:14px 22px;font-size:15.5px;font-weight:600;transition:.22s;border:1px solid transparent;cursor:pointer}
+.btn svg{flex:none}
+.btn-primary{background:linear-gradient(120deg,#ffe0bc 0%,#ffb9c4 52%,#e7a9ff 100%);color:#2a0f2c;box-shadow:0 14px 34px rgba(255,130,170,.34),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,130,170,.46),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-primary small{display:block;font-weight:500;font-size:12px;color:rgba(42,15,44,.72);letter-spacing:.3px;line-height:1.35}
+.btn-primary b{display:block;line-height:1.3;font-size:16px}
+.btn-ghost{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.05)}
+.btn-ghost:hover{border-color:rgba(255,190,210,.65);background:rgba(255,160,195,.12);transform:translateY(-2px)}
+.btn-ghost span{color:var(--rose)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim);font-size:13.5px}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.85}
+
+.hero-art{position:relative;padding:8px 0 30px 26px}
+.hero-art::before{content:"";position:absolute;inset:-40px -30px -20px -40px;background:radial-gradient(closest-side,rgba(255,132,186,.34),rgba(150,105,255,.16) 55%,transparent 78%);filter:blur(14px);z-index:0}
+.window{position:relative;z-index:1;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#12102a;
+  box-shadow:0 40px 90px rgba(4,2,20,.65),0 0 0 1px rgba(0,0,0,.35);transform:perspective(1500px) rotateY(-8deg) rotateX(1.5deg);transition:transform .5s}
+.hero-art:hover .window{transform:perspective(1500px) rotateY(-4deg) rotateX(1deg)}
+.window-bar{display:flex;align-items:center;gap:9px;padding:9px 13px;background:linear-gradient(180deg,#1b1738,#141128);border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#cdc3e2;letter-spacing:.5px}
+.window-bar img{width:17px;height:17px;border-radius:4px}
+.window-bar .dots{margin-left:auto;display:flex;gap:6px}
+.window-bar .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.window-body{line-height:0;background:#f4efe6}
+.hero-icon{position:absolute;z-index:2;left:-16px;bottom:-8px;width:128px;height:128px;border-radius:30px;
+  box-shadow:0 22px 44px rgba(5,2,22,.7),0 0 0 1px rgba(255,232,220,.22),0 0 60px rgba(255,130,180,.42);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- 模块 ---------- */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mod{position:relative;border-radius:var(--radius);padding:26px 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);transition:.28s;overflow:hidden}
+.mod::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px 200px at 0% 0%,rgba(255,160,200,.16),transparent 70%);opacity:0;transition:.3s}
+.mod:hover{transform:translateY(-4px);border-color:rgba(255,190,215,.35);box-shadow:0 24px 50px rgba(5,2,24,.45)}
+.mod:hover::after{opacity:1}
+.mod-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:18px;color:#2a0f2c;
+  background:linear-gradient(135deg,#ffe1bd,#ffb3c6 58%,#d9b0ff);box-shadow:0 10px 22px rgba(255,130,175,.28)}
+.mod:nth-child(2) .mod-ico{background:linear-gradient(135deg,#ffd3e2,#ff9fbe 55%,#c7a2ff)}
+.mod:nth-child(3) .mod-ico{background:linear-gradient(135deg,#ffe7c4,#ffc3a0 55%,#ff9dbb)}
+.mod:nth-child(4) .mod-ico{background:linear-gradient(135deg,#d9c8ff,#b79cff 55%,#ff9fc8);color:#1c0d33}
+.mod:nth-child(5) .mod-ico{background:linear-gradient(135deg,#ffe2c2,#ffb7a8 55%,#e9a6ff)}
+.mod:nth-child(6) .mod-ico{background:linear-gradient(135deg,#f3dcc0,#e6b98f 55%,#ffb2c8)}
+.mod h3{font-family:var(--serif);font-size:21px;letter-spacing:2px;display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.mod h3 small{font-family:var(--sans);font-size:10.5px;letter-spacing:3px;color:var(--dim);font-weight:500}
+.mod p{color:var(--muted);font-size:14.5px;line-height:1.75}
+.mod .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.mod .tags span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#d8cbe8}
+
+/* ---------- 白话 ---------- */
+.plain-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:46px;align-items:center}
+.plain-list{list-style:none;display:grid;gap:16px;margin-top:26px}
+.plain-list li{display:flex;gap:14px;align-items:flex-start}
+.plain-list .num{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#2a0f2c;background:linear-gradient(135deg,#ffe0bc,#ffb3c6)}
+.plain-list b{display:block;font-size:16px;margin-bottom:2px;font-weight:600}
+.plain-list span{color:var(--muted);font-size:14px;line-height:1.7}
+.quote-card{border-radius:24px;padding:26px 26px 22px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line2);box-shadow:0 30px 70px rgba(5,2,24,.5);position:relative}
+.quote-card + .quote-card{margin-top:16px}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.q-head b{font-family:var(--serif);font-size:17px;letter-spacing:1.5px}
+.q-head em{font-style:normal;color:var(--dim);font-size:12.5px;letter-spacing:1px;margin-left:auto}
+.quote-card p{color:#e6dcf2;font-size:15px;line-height:1.9}
+.quote-card .asp{display:grid;gap:9px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);font-size:14px;color:var(--muted)}
+.quote-card .asp div{display:flex;gap:10px}
+.quote-card .asp b{flex:none;color:var(--gold);font-weight:600;min-width:2.6em}
+.quote-card .asp .badge{flex:none;height:fit-content;margin-top:2px}
+
+/* ---------- 每日文案 ---------- */
+.daily-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:stretch}
+.daily-card{position:relative;border-radius:26px;padding:26px 26px 22px;background:linear-gradient(160deg,#2a1d16 0%,#1b1310 58%,#221624 100%);border:1px solid rgba(201,164,94,.32);box-shadow:0 34px 80px rgba(3,1,14,.6),inset 0 1px 0 rgba(255,236,214,.08);overflow:hidden;display:flex;flex-direction:column}
+.daily-card::before{content:"";position:absolute;right:-110px;top:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,190,.22),transparent 72%);pointer-events:none}
+.dbar{position:relative;display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px dashed rgba(201,164,94,.24);margin-bottom:22px}
+.dbar img{width:42px;height:42px;border-radius:11px;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,232,220,.18)}
+.dbar b{font-family:var(--serif);font-size:19px;letter-spacing:3px;display:block;line-height:1.2;color:#f7ead7;font-weight:700}
+.dbar small{display:block;font-size:11px;letter-spacing:2px;color:rgba(232,214,178,.6);margin-top:2px}
+.dbar-now{margin-left:auto;text-align:right;font-size:12.5px;letter-spacing:.06em;color:rgba(232,214,178,.8);line-height:1.75;white-space:nowrap}
+.dbar-now i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#c9a45e;margin:0 7px 2px 0;box-shadow:0 0 8px rgba(201,164,94,.9)}
+.dbar-now em{display:block;font-style:normal;font-size:11px;color:rgba(232,214,178,.55);letter-spacing:1.5px}
+.dstrip{position:relative;flex:1;display:flex;align-items:center;justify-content:flex-end;min-height:92px;padding:6px 0 4px}
+.demo-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-width:0;padding:5px 17px 5px 5px;border-radius:999px;border:1px solid rgba(201,164,94,.36);background:rgba(201,164,94,.1);color:#f2e6d0;font-family:var(--serif);font-size:15px;letter-spacing:.06em;line-height:1.75;cursor:pointer;-webkit-user-select:none;user-select:none;text-align:left;transition:background .2s,border-color .2s,transform .12s}
+.demo-pill:hover{background:rgba(201,164,94,.2);border-color:rgba(214,180,110,.64)}
+.demo-pill:active{transform:translateY(1px)}
+.demo-pill:focus-visible{outline:2px solid rgba(214,180,110,.72);outline-offset:3px}
+.dp-tag{flex:none;font-size:11.5px;letter-spacing:.14em;padding:2px 10px 2px 11px;border-radius:999px;background:linear-gradient(135deg,#e3c380,#b8894a);color:#231a10;font-weight:700;line-height:1.65}
+.dp-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-pill.flip .dp-text{animation:dpFlip .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dpFlip{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.daily-foot{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:auto;padding-top:18px}
+.dtip{font-size:13px;color:rgba(232,214,178,.62);letter-spacing:.03em;line-height:1.7}
+.dtip b{color:#f0d9ae;font-weight:600}
+.dstate{font-size:12px;letter-spacing:.06em;padding:4px 11px;border-radius:999px;border:1px solid rgba(201,164,94,.4);background:rgba(201,164,94,.14);color:#f4e3c4;opacity:0;transform:translateY(3px);transition:.25s;white-space:nowrap}
+.dstate.show{opacity:1;transform:none}
+.daily-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dfacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dfact{border-radius:18px;padding:16px 16px 14px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);min-width:0}
+.dfact b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:1px;background:linear-gradient(120deg,#fff3e4,#ffc7d2 60%,#d9b3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dfact span{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.dsample{list-style:none;margin:0;padding:18px 20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);display:grid;gap:13px;flex:1}
+.dsample li{display:flex;gap:10px;align-items:baseline}
+.dsample li + li{padding-top:13px;border-top:1px dashed var(--line)}
+.dtag{flex:none;font-size:11px;letter-spacing:1px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#d8cbe8;background:rgba(255,255,255,.05);white-space:nowrap}
+.dsample li:nth-child(1) .dtag{color:#ffe0bc;border-color:rgba(255,217,181,.4);background:rgba(255,217,181,.08)}
+.dsample li:nth-child(2) .dtag{color:#ffc2d6;border-color:rgba(255,159,190,.4);background:rgba(255,159,190,.08)}
+.dsample li:nth-child(3) .dtag{color:#d9c8ff;border-color:rgba(183,156,255,.4);background:rgba(183,156,255,.08)}
+.dsample p{font-family:var(--serif);font-size:14.5px;color:#f0e6f8;line-height:1.7;letter-spacing:.03em}
+
+/* ---------- 界面 ---------- */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.3s}
+.shot:hover{transform:translateY(-4px);border-color:rgba(255,190,215,.35);box-shadow:0 26px 54px rgba(5,2,24,.5)}
+.shot .ph{overflow:hidden;line-height:0;border-bottom:1px solid var(--line)}
+.shot img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+.shot figcaption{display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:14.5px;color:#e8def4}
+.shot figcaption i{width:6px;height:6px;border-radius:50%;background:var(--rose);flex:none;box-shadow:0 0 8px var(--rose)}
+.shot figcaption small{margin-left:auto;color:var(--dim);font-size:12px;letter-spacing:1px}
+
+/* ---------- 下载 ---------- */
+.dl-card{position:relative;border-radius:30px;padding:44px 44px 38px;background:linear-gradient(135deg,rgba(255,170,205,.16),rgba(150,110,255,.12) 46%,rgba(255,255,255,.04));border:1px solid rgba(255,200,220,.28);overflow:hidden;box-shadow:0 40px 90px rgba(5,2,24,.5)}
+.dl-card::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,190,.35),transparent 72%)}
+.dl-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.dl-left h3{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);letter-spacing:2px;margin:12px 0 12px;color:#fff4ea}
+.dl-left p{color:#d9ccea;font-size:15px;max-width:460px;margin-bottom:26px}
+.btn-dl{display:inline-flex;align-items:center;gap:14px;padding:17px 28px;border-radius:18px;font-size:17px;font-weight:700;color:#2a0f2c;background:linear-gradient(120deg,#ffe3c0 0%,#ffbcc6 50%,#e3a9ff 100%);box-shadow:0 18px 40px rgba(255,130,170,.4),inset 0 1px 0 rgba(255,255,255,.65);transition:.22s}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 26px 54px rgba(255,130,170,.52),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-dl small{display:block;font-size:12px;font-weight:500;color:rgba(42,15,44,.7);letter-spacing:.3px}
+.dl-log{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;color:var(--gold);border-bottom:1px dashed rgba(255,217,181,.4);padding-bottom:2px;transition:.2s}
+.dl-log:hover{color:#fff;border-bottom-color:#fff}
+.dl-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dl-meta span{font-size:13px;color:#e3d6f2;padding:6px 13px;border-radius:999px;background:rgba(10,6,28,.38);border:1px solid var(--line2)}
+.dl-right{background:rgba(10,6,28,.42);border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px}
+.dl-right h4{font-size:14px;letter-spacing:2px;color:var(--gold);margin-bottom:14px;font-weight:600}
+.steps{counter-reset:st;display:grid;gap:14px}
+.steps li{list-style:none;display:flex;gap:13px;align-items:flex-start;font-size:14.5px;color:#e2d7f0;line-height:1.7}
+.steps li>span{flex:1;min-width:0}
+.steps li::before{counter-increment:st;content:counter(st);flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#2a0f2c;background:linear-gradient(135deg,#ffe0bc,#ffb3c6);margin-top:3px}
+.steps code{font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:#ffe9d2;white-space:nowrap}
+.dl-note{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line2);font-size:13px;color:var(--dim);line-height:1.75}
+
+/* ---------- 网页版 ---------- */
+.web-card{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;border-radius:30px;padding:44px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:0 30px 70px rgba(5,2,24,.4)}
+.web-card h3{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);letter-spacing:2px;margin:12px 0 12px;color:#fff4ea}
+.web-card p{color:var(--muted);font-size:15px;max-width:520px;margin-bottom:24px}
+.web-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-web{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:16px;font-size:16px;font-weight:700;color:#2a0f2c;background:linear-gradient(120deg,#fff0dc,#ffc9d2 55%,#e6b6ff);box-shadow:0 16px 36px rgba(255,140,180,.35);transition:.22s}
+.btn-web:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(255,140,180,.48)}
+.copy-link{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);font-size:13.5px;cursor:pointer;transition:.2s}
+.copy-link:hover{color:var(--ink);border-color:rgba(255,190,215,.5)}
+.web-url{margin-top:16px;font-size:12.5px;color:var(--dim);word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+.web-art{display:grid;place-items:center;position:relative}
+.web-art .seal-big{width:172px;height:172px;border-radius:42px;overflow:hidden;line-height:0;box-shadow:0 30px 60px rgba(4,2,20,.65),0 0 0 1px rgba(255,232,220,.2),0 0 80px rgba(255,130,180,.4);position:relative;z-index:1}
+.web-art .seal-big svg{width:100%;height:100%;display:block}
+.web-art::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,190,.35),rgba(150,105,255,.16) 55%,transparent 75%)}
+.web-art .ring{position:absolute;width:250px;height:250px;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 40s linear infinite}
+.web-art .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Footer ---------- */
+footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--dim);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}
+.foot .brand b{font-size:18px;color:var(--ink)}
+.foot .brand small{color:var(--dim)}
+.foot-links{display:flex;gap:22px;margin-left:auto}
+.foot-links a:hover{color:var(--ink)}
+.foot-note{width:100%;margin-top:6px;line-height:1.8}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:44px}
+  .hero-art{max-width:640px;margin:0 auto;width:100%}
+  .window{transform:none}
+  .mods{grid-template-columns:repeat(2,1fr)}
+  .plain-grid{grid-template-columns:1fr;gap:34px}
+  .daily-grid{grid-template-columns:1fr;gap:20px}
+  .dl-grid{grid-template-columns:1fr;gap:30px}
+  .web-card{grid-template-columns:1fr;gap:34px}
+  .web-art{order:-1;padding:26px 0 6px}
+  .nav-links a:not(.nav-cta){display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:10px 18px}
+  .sec{padding:64px 0 8px}
+  .mods{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .daily-card{padding:20px 18px 18px;border-radius:22px}
+  .dbar{flex-wrap:wrap;gap:10px}
+  .dbar-now{margin-left:0;text-align:left;width:100%;white-space:normal}
+  .dfacts{grid-template-columns:1fr 1fr}
+  .dl-card,.web-card{padding:28px 22px 24px;border-radius:24px}
+  .hero-icon{width:92px;height:92px;border-radius:22px;left:-8px}
+  .hero-art{padding-left:14px}
+  .hero-art::before{right:0}
+  .hero h1{letter-spacing:6px}
+  .btn{width:100%}
+  .btn-dl{width:100%}
+  .cta-row{gap:10px}
+  .foot-links{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+.legal-banner{margin:14px 0 0;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05);color:#d8cfe8;font-size:12.8px;line-height:1.85}
+.legal-banner b{color:var(--gold);margin-right:6px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="夜暄 首页">
+      <div class="seal">{{SEAL_SVG}}</div>
+      <div><b>夜暄</b><small>周易卦象文化解读</small></div>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#plain">白话解读</a>
+      <a href="#daily">每日文案</a>
+      <a href="#shots">界面</a>
+      <a href="#download">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a class="nav-cta" href="{{WEB_URL}}" target="_blank" rel="noopener">网页版 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy" data-reveal>
+        <span class="eyebrow"><i></i>离线可用 · 无需注册 · 周易卦象文化解读 · 思维参考 · 娱乐体验</span>
+        <h1>夜暄</h1>
+        <p class="hero-sub">周易占筮 · 六爻纳甲 · 梅花易数<br>奇门遁甲 · 八字命盘 · 六十四卦典</p>
+        <p class="desc">一款放在桌面上就能用的周易卦象文化解读软件。六十四卦经传原文配本站原创白话，时家奇门转盘拆补、八字命盘文化解读、铜钱逐爻起卦……全部在本机计算，断网也能用；页头还藏着一枚「每日文案」小胶囊，520 句陪你过每一天。</p>
+        <p class="legal-banner"><b>免责声明</b>本工具基于《周易》文本作文化与哲学意涵解读，仅供文化参考与娱乐体验，不构成对未来吉凶的预测，不提供改运消灾服务。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="download/{{ZIP_NAME}}" download>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span><b>下载 Windows 桌面版</b><small>v{{APP_VERSION}} · Win10 / 11 64 位 · {{ZIP_SIZE}}</small></span>
+          </a>
+          <a class="btn btn-ghost" href="{{WEB_URL}}" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/></svg>
+            网页版 · 免安装即用 <span>→</span>
+          </a>
+        </div>
+        <div class="trust"><span>断网可用</span><span>数据只留在本机</span><span>绿色免安装</span><span>520 句每日文案</span></div>
+      </div>
+      <div class="hero-art" data-reveal>
+        <div class="window">
+          <div class="window-bar"><img src="assets/favicon.png" alt=""><span>夜暄 · 周易卦象文化解读</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="window-body"><img src="assets/s1-zhouyi.jpg" alt="夜暄 周易占筮界面截图"></div>
+        </div>
+        <img class="hero-icon" src="assets/icon-512.png" alt="夜暄图标：月夜星河 yx">
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能模块 -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">六大模块</span>
+        <h2 class="sec-title">一盘在手，六术俱全</h2>
+        <p class="lead">从起卦到读卦、从排盘到文化解读，六种传统体系各按本家规矩推演，并各自标明口径，不会把周易、六爻、梅花的思路混为一谈。</p>
+      </div>
+      <div class="mods">
+        <article class="mod" data-reveal>
+          <div class="mod-ico">易</div>
+          <h3>周易占筮<small>ZHOUYI</small></h3>
+          <p>三枚铜钱逐爻掷出本卦与变卦，六爻老少阴阳一目了然；卦辞、爻辞原文配本站原创白话，另附七类文化参考。</p>
+          <div class="tags"><span>逐爻掷钱</span><span>变卦</span><span>七类分项</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">爻</div>
+          <h3>六爻纳甲<small>LIUYAO</small></h3>
+          <p>按所问之事取用神，装卦、纳甲、六亲、六神、旬空月破一次排齐；用神旺衰与白话分析同步给出，并附一句话小结。</p>
+          <div class="tags"><span>用神分析</span><span>装卦纳甲</span><span>白话小结</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">梅</div>
+          <h3>梅花易数<small>MEIHUA</small></h3>
+          <p>时间起卦或报数起卦，本卦、互卦、变卦齐出，体用生克看关系；分项参考之后还能一键翻开对应卦典。</p>
+          <div class="tags"><span>时间 / 数字起卦</span><span>体用生克</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">奇</div>
+          <h3>奇门遁甲<small>QIMEN</small></h3>
+          <p>时家转盘拆补法：节气定局、值符值使、九宫八门九星八神、空亡驿马与门迫击刑；再附「这一盘怎么看」白话读盘。</p>
+          <div class="tags"><span>时家转盘拆补</span><span>九宫盘</span><span>白话读盘</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">命</div>
+          <h3>八字命盘<small>BAZI</small></h3>
+          <p>四柱干支、五行力量、格局身强弱、喜用忌神、十神与大运流年，逐项展开七类文化解读，并有一份命盘白话总评。</p>
+          <div class="tags"><span>命盘文化解读</span><span>大运流年</span><span>白话总评</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">典</div>
+          <h3>六十四卦典<small>GUADIAN</small></h3>
+          <p>六十四卦全收录，可按卦名、卦象、宫位检索；每卦含卦辞爻辞、原创白话解读与事业财运等七类文化参考。</p>
+          <div class="tags"><span>64 卦全解</span><span>经传原文</span><span>原创白话</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 白话解读 -->
+  <section class="sec" id="plain">
+    <div class="wrap">
+      <div class="plain-grid">
+        <div data-reveal>
+          <span class="kicker">读得懂 · 用得上</span>
+          <h2 class="sec-title">古人说给古人听，<br>夜暄说给你听</h2>
+          <p class="lead">公版经传原文都保留，但每一处后面都跟着本站「白话」：把卦爻辞、分项参考、奇门盘面和八字命盘，用日常口语再讲一遍。</p>
+          <ul class="plain-list">
+            <li><span class="num">1</span><div><b>白话总评</b><span>每卦一段大白话总评，先讲清楚这一卦在说什么、当下该怎么办。</span></div></li>
+            <li><span class="num">2</span><div><b>七类白话提示</b><span>事业、财运、情感、学业、健康、出行、心态，各给一句能直接听懂的话。</span></div></li>
+            <li><span class="num">3</span><div><b>卦爻辞原文 + 白话</b><span>卦辞、象辞、六爻爻辞逐条对照，不用再一边翻字典一边猜。</span></div></li>
+            <li><span class="num">4</span><div><b>白话为本站原创</b><span>白话总评与七类参考均为本站原创撰写，只据公版经传义理展开，不含现代作者解卦文本。</span></div></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="quote-card">
+            <div class="q-head"><span class="badge">白话</span><b>这一卦说白了 · 乾为天</b><em>周易占筮</em></div>
+            <p>乾卦六个爻全是阳，像六条龙在天上一起往上冲，气势最足。说白了：事情正处在上升期，主动去争多半能成，但别自信过头、别硬碰硬，更别急着一口气吃成胖子。</p>
+            <div class="asp">
+              <div><b>事业</b><span>适合主动出击：争职位、挑大梁、自己当负责人都有机会；不过风头太盛容易招人妒，记得找靠谱的搭档分忧。</span></div>
+              <div><b>财运</b><span>赚钱路子宽，正财偏财都有戏；但别贪快、别加杠杆，见好就收比硬撑着更稳。</span></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-head"><span class="badge">白话</span><b>这份命盘说白了</b><em>八字命盘</em></div>
+            <p>你是「丁火」日主……命盘整体看，日主偏弱，说白了就是底子偏薄、能量不够用，属于“身弱”。所以对你有帮助的五行是 木（印）、火（比劫），需要避一避的是 土（食伤）、金（财）、水（官杀）——身弱经不起消耗，多找人搭把手、多充电多休息，凡事别硬扛，借平台和长辈的力更顺。一句话：认清自己是哪块料，顺着喜用去借力、避开忌神去消耗，日子就顺得多。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 每日文案 -->
+  <section class="sec" id="daily">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">每日文案 · {{DAILY_COUNT}} 句</span>
+        <h2 class="sec-title">读卦观文化，<br>文案陪你过日子</h2>
+        <p class="lead">页头右下角藏着一枚「每日文案」金色小胶囊：{{DAILY_COUNT}} 句浪漫文案，有古诗文里的月色与相思，也有原创的温柔、遗憾和自愈。每天随机开篇，当天刷新不重置；双击换一句，单击复制下来。</p>
+      </div>
+      <div class="daily-grid">
+        <div class="daily-card" data-reveal>
+          <div class="dbar">
+            <img src="assets/favicon.png" alt="夜暄图标">
+            <div><b>夜暄</b><small>周易卦象文化解读</small></div>
+            <div class="dbar-now"><i></i>丙午年　庚子月　己巳日　乙丑时<em>农历冬月十三 · 属马</em></div>
+          </div>
+          <div class="dstrip">
+            <button class="demo-pill" id="demoPill" type="button" title="单击复制 · 双击换一句">
+              <span class="dp-tag">每日文案</span><span class="dp-text" id="demoPillText">正在挑一句…</span>
+            </button>
+          </div>
+          <div class="daily-foot">
+            <p class="dtip">这就是页头里的真实交互：<b>单击复制</b> · <b>双击换一句</b></p>
+            <span class="dstate" id="demoState" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="daily-side" data-reveal>
+          <div class="dfacts">
+            <div class="dfact"><b>{{DAILY_COUNT}}</b><span>句不重复的浪漫文案<br>520 = 我爱你</span></div>
+            <div class="dfact"><b>{{DAILY_SRC}}</b><span>句古诗文名句<br>诗经 · 唐诗宋词 · 公版诗文</span></div>
+            <div class="dfact"><b>{{DAILY_ORIG}}</b><span>句原创文案<br>月色 · 晚安 · 遗憾 · 自愈</span></div>
+            <div class="dfact"><b>0</b><span>句重复 · 不联网也能看<br>每天自动换新，刷新不重置</span></div>
+          </div>
+          <ul class="dsample">
+            <li><span class="dtag">古诗文</span><p>愿我如星君如月，夜夜流光相皎洁。</p></li>
+            <li><span class="dtag">原创 · 甜</span><p>月亮不会奔向你，但我会。</p></li>
+            <li><span class="dtag">原创 · 遗憾</span><p>后来我才知道，那句“再见”原来是“再也不见”。</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 界面一览 -->
+  <section class="sec" id="shots">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">界面一览</span>
+        <h2 class="sec-title">每个结果页，都写清楚结论和依据</h2>
+        <p class="lead">米色仿宣纸底、竖排卦象、清晰的层级与折叠：先看结论，再看依据，想看古人的原话也只需展开一层。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s1-zhouyi.jpg" alt="周易占筮：逐爻掷铜钱起卦" loading="lazy"></div><figcaption><i></i>周易占筮 · 逐爻掷钱起卦<small>ZHOUYI</small></figcaption></figure>
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s2-zhouyi-plain.jpg" alt="卦爻辞原文与白话总评" loading="lazy"></div><figcaption><i></i>卦爻辞原文 + 白话总评<small>PLAIN</small></figcaption></figure>
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s3-liuyao.jpg" alt="六爻纳甲：装卦与用神分析" loading="lazy"></div><figcaption><i></i>六爻纳甲 · 用神分析与白话小结<small>LIUYAO</small></figcaption></figure>
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s4-qimen.jpg" alt="奇门遁甲：时家转盘拆补九宫盘" loading="lazy"></div><figcaption><i></i>奇门遁甲 · 时家转盘拆补<small>QIMEN</small></figcaption></figure>
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s5-bazi.jpg" alt="八字命盘：四柱命盘文化解读" loading="lazy"></div><figcaption><i></i>八字命盘 · 四柱命盘文化解读<small>BAZI</small></figcaption></figure>
+        <figure class="shot" data-reveal><div class="ph"><img src="assets/s6-guadian.jpg" alt="六十四卦典：经传原文与原创白话" loading="lazy"></div><figcaption><i></i>六十四卦典 · 经传原文与原创白话<small>GUADIAN</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="dl-card" data-reveal>
+        <div class="dl-grid">
+          <div class="dl-left">
+            <span class="kicker">Windows 桌面版</span>
+            <h3>下载夜暄，装进你的桌面</h3>
+            <p>免安装绿色版，解压即用——文件都在自己的文件夹里，不写注册表，不弹广告，不联网也能排盘。</p>
+            <p class="legal-banner"><b>免责声明</b>本工具基于《周易》文本作文化与哲学意涵解读，仅供文化参考与娱乐体验，不构成对未来吉凶的预测，不提供改运消灾服务。</p>
+            <a class="btn-dl" href="download/{{ZIP_NAME}}" download>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span>下载 夜暄 v{{APP_VERSION}}（{{ZIP_SIZE}}）<small>zip 压缩包 · 适用于 Windows 10 / 11 64 位</small></span>
+            </a>
+            <div><a class="dl-log" href="changelog.html">v{{APP_VERSION}} 更新了什么 · 查看更新日志 →</a></div>
+            <div class="dl-meta">
+              <span>版本 v{{APP_VERSION}}</span>
+              <span>大小 {{ZIP_SIZE}}</span>
+              <span>解压后 {{APP_SIZE}}</span>
+              <span>更新 {{DATE}}</span>
+            </div>
+          </div>
+          <div class="dl-right">
+            <h4>三步用上</h4>
+            <ol class="steps">
+              <li><span>点击下载 <code>yexuan-win32-x64.zip</code>，保存到电脑。</span></li>
+              <li><span>右键压缩包「全部解压缩」到任意文件夹（桌面或 D 盘都行）。</span></li>
+              <li><span>打开解压出的文件夹，双击 <code>夜暄.exe</code> 即可运行；想放桌面的话，右键 <code>夜暄.exe</code> →「发送到」→「桌面快捷方式」。</span></li>
+            </ol>
+            <p class="dl-note">首次运行若出现「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」即可（未购买数字签名的个人软件都会有此提示）。本软件不联网、不收集任何数据，所有推演都在你的电脑上完成。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 网页版 -->
+  <section class="sec" id="web">
+    <div class="wrap">
+      <div class="web-card" data-reveal>
+        <div>
+          <span class="kicker">网页版 · 在线即用</span>
+          <h3>不想下载？打开浏览器就能用</h3>
+          <p>夜暄网页版与桌面版功能同步：同样有原创白话解读、经传原文、每日文案与六大模块。手机、平板、公司电脑都行，打开链接即可排盘，无需安装、无需注册。</p>
+          <div class="web-actions">
+            <a class="btn-web" href="{{WEB_URL}}" target="_blank" rel="noopener">打开夜暄网页版 →</a>
+            <button class="copy-link" id="copyBtn" type="button" data-url="{{WEB_URL}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span id="copyTxt">复制网页版链接</span>
+            </button>
+          </div>
+          <p class="web-url">{{WEB_URL}}</p>
+        </div>
+        <div class="web-art" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="seal-big"><img src="assets/icon-512.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <div class="seal"><img src="assets/icon-180.png" alt="夜暄"></div>
+      <div><b>夜暄</b><small>周易卦象文化解读</small></div>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">功能</a>
+      <a href="#daily">每日文案</a>
+      <a href="#shots">界面</a>
+      <a href="#download">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="disclaimer.html">免责声明</a>
+      <a href="{{WEB_URL}}" target="_blank" rel="noopener">网页版</a>
+    </nav>
+    <p class="foot-note">© 2026 夜暄 · 传统术数排盘 &nbsp;|&nbsp; 本站为非营利传统文化研习项目，免费使用、无广告、无付费解卦；内容仅供传统文化研习参考，不构成医疗、法律、投资或任何现实决策建议；请警惕任何以「改运」「消灾」为名索要钱财的行为。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var DAILY = {{DAILY_JSON}};
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 12); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  var els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+  var btn = document.getElementById('copyBtn');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-url');
+      var txt = document.getElementById('copyTxt');
+      var done = function () { txt.textContent = '已复制链接'; setTimeout(function () { txt.textContent = '复制网页版链接'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { fallback(url, done); });
+      } else { fallback(url, done); }
+    });
+  }
+  // 每日文案演示：单击复制、双击换一句（与软件内页头交互一致）
+  var pill = document.getElementById('demoPill');
+  if (pill && DAILY && DAILY.length) {
+    var dpText = document.getElementById('demoPillText');
+    var dpState = document.getElementById('demoState');
+    var deck = [], cur = -1, dTimer = null, sTimer = null;
+    var refill = function (avoid) {
+      deck = [];
+      for (var i = 0; i < DAILY.length; i++) { if (i !== avoid) deck.push(i); }
+      for (var j = deck.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1)), t = deck[j]; deck[j] = deck[k]; deck[k] = t;
+      }
+    };
+    var say = function (txt) {
+      dpState.textContent = txt; dpState.classList.add('show');
+      clearTimeout(sTimer); sTimer = setTimeout(function () { dpState.classList.remove('show'); }, 1900);
+    };
+    var show = function (i, flip) {
+      cur = i; dpText.textContent = DAILY[i]; pill.setAttribute('data-idx', i);
+      if (flip) { pill.classList.remove('flip'); void pill.offsetWidth; pill.classList.add('flip'); }
+    };
+    refill(-1); show(deck.shift(), false);
+    pill.addEventListener('animationend', function (e) { if (e.animationName === 'dpFlip') pill.classList.remove('flip'); });
+    pill.addEventListener('click', function () {
+      clearTimeout(dTimer);
+      dTimer = setTimeout(function () {
+        dTimer = null;
+        var txt = dpText.textContent || '';
+        var done = function (ok) { say(ok ? '已复制当前文案' : '复制失败，请手动选择'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(copyRaw(txt)); });
+        } else { done(copyRaw(txt)); }
+      }, 260);
+    });
+    pill.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      clearTimeout(dTimer); dTimer = null;
+      if (!deck.length) refill(cur);
+      show(deck.shift(), true);
+      say('已换一句 · 双击可继续换');
+      if (window.getSelection) { var sel = window.getSelection(); if (sel.removeAllRanges) sel.removeAllRanges(); }
+    });
+  }
+  function copyRaw(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function fallback(url, cb) {
+    var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

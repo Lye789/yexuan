@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · 夜暄 — 官方网站</title>
+<meta name="description" content="夜暄更新日志：每个版本的更新内容，包括起卦方向修正、应用内一键更新、页头副标题等改动记录。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{
+  --bg:#090619; --bg2:#140c31; --ink:#f6f0fb; --muted:#bdb1d2; --dim:#9085ab;
+  --gold:#ffd9b5; --gold2:#ffc79a; --rose:#ff9fbe; --rose2:#ff7fa8; --violet:#b79cff;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 640px at 82% -8%, rgba(255,118,170,.30), transparent 62%),
+    radial-gradient(980px 680px at 0% 6%, rgba(122,90,255,.32), transparent 62%),
+    radial-gradient(1100px 760px at 50% 104%, rgba(255,132,120,.20), transparent 60%),
+    linear-gradient(180deg,#090619 0%, #140c31 34%, #231040 64%, #39114f 100%);
+  background-attachment:fixed;}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(255,143,176,.35)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky::before,.sky::after{content:"";position:absolute;inset:-20%;background-repeat:repeat;background-size:520px 520px;opacity:.55}
+.sky::before{background-image:
+  radial-gradient(1.4px 1.4px at 40px 60px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 180px 140px,#ffe6f4 50%,transparent 51%),
+  radial-gradient(1.8px 1.8px at 320px 40px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 470px 220px,#e8dcff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 90px 300px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 260px 420px,#ffe0ee 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 420px 380px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 500px 90px,#f2eaff 50%,transparent 51%);
+  animation:twinkle 7s ease-in-out infinite alternate}
+.sky::after{background-size:680px 680px;background-position:140px 90px;opacity:.4;animation:twinkle 9s ease-in-out -3s infinite alternate-reverse;background-image:
+  radial-gradient(1.2px 1.2px at 80px 120px,#fff 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 300px 260px,#ffe9f2 50%,transparent 51%),
+  radial-gradient(1px 1px at 520px 120px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 620px 420px,#e6dcff 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 200px 540px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 420px 600px,#ffe2ee 50%,transparent 51%)}
+@keyframes twinkle{from{opacity:.25}to{opacity:.7}}
+main,header.nav,footer{position:relative;z-index:1}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(9,6,25,.62);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1040px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.seal{width:42px;height:42px;border-radius:11px;overflow:hidden;flex:none;line-height:0;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,232,220,.16)}
+.seal img{width:100%;height:100%;display:block}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:3px;font-weight:700;display:block;line-height:1.15}
+.brand small{display:block;font-size:11px;letter-spacing:3px;color:var(--dim);line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--muted)}
+.nav-links a{transition:.2s;position:relative;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.cur{color:var(--gold)}
+.nav-links a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.nav-cta{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,190,210,.45);color:var(--gold);font-size:14px;transition:.2s}
+.nav-cta:hover{background:rgba(255,170,200,.14);border-color:rgba(255,190,210,.8)}
+
+/* ---------- 页头 ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.page-head{padding:66px 0 26px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:4px;color:var(--rose);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rose))}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.4vw,62px);letter-spacing:6px;line-height:1.15;margin:16px 0 12px;
+  background:linear-gradient(110deg,#fffaf2 0%,#ffe3c9 42%,#ffb2c6 80%,#d9b3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-head p{color:var(--muted);font-size:15.5px;max-width:620px}
+.page-head p b{color:var(--gold);font-weight:600}
+.back-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:14px;font-size:14.5px;font-weight:600;transition:.22s;border:1px solid var(--line2)}
+.btn-ghost{color:var(--muted);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{color:var(--ink);border-color:rgba(255,190,210,.6);background:rgba(255,160,195,.12)}
+.btn-hot{color:#2a0f2c;background:linear-gradient(120deg,#ffe0bc 0%,#ffb9c4 52%,#e7a9ff 100%);border-color:transparent;box-shadow:0 12px 30px rgba(255,130,170,.32)}
+.btn-hot:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,130,170,.44)}
+
+/* ---------- 日志列表 ---------- */
+.logs{padding:26px 0 20px;display:grid;gap:22px}
+.ver{display:grid;grid-template-columns:186px 1fr;gap:26px;align-items:start;padding:28px 30px;border-radius:24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);
+  box-shadow:0 26px 60px rgba(5,2,24,.38)}
+.ver:first-child{background:linear-gradient(150deg,rgba(255,170,205,.16),rgba(150,110,255,.11) 52%,rgba(255,255,255,.04));border-color:rgba(255,200,220,.34)}
+.ver-no{display:flex;flex-direction:column;gap:6px}
+.ver-num{font-family:var(--serif);font-weight:900;font-size:34px;letter-spacing:1px;line-height:1.1;
+  background:linear-gradient(110deg,#fff6ec,#ffd0bf 55%,#ff9fbe);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.ver:first-child .ver-num{background:linear-gradient(110deg,#fffaf2,#ffd9b5 40%,#ff9fbe 80%,#e3b1ff);-webkit-background-clip:text;background-clip:text}
+.ver-date{font-size:13px;color:var(--dim);letter-spacing:1.5px;font-variant-numeric:tabular-nums}
+.ver-tag{align-self:flex-start;margin-top:4px;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;letter-spacing:1.5px;color:#2a0f2c;background:linear-gradient(135deg,#ffe0bc,#ffb3c6);font-weight:700}
+.ver-tag.old{color:var(--muted);background:rgba(255,255,255,.07);border:1px solid var(--line2);font-weight:500}
+.ver-body h2{font-family:var(--serif);font-size:clamp(20px,2.1vw,25px);letter-spacing:2px;color:#fff4ea;font-weight:700;margin-bottom:12px}
+.ver-body ul{list-style:none;display:grid;gap:10px}
+.ver-body li{position:relative;padding-left:18px;color:#ddd2ee;font-size:14.8px;line-height:1.78}
+.ver-body li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px rgba(255,159,190,.7)}
+.ver-body code{font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:#ffe9d2}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:70px;border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}
+.foot .brand b{font-size:18px;color:var(--ink)}
+.foot .brand small{color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto}
+.foot-links a:hover{color:var(--ink)}
+.foot-note{width:100%;margin-top:6px;line-height:1.8}
+
+@media (max-width:820px){
+  .ver{grid-template-columns:1fr;gap:12px;padding:22px 20px}
+  .ver-no{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
+  .ver-num{font-size:28px}
+  .ver-tag{margin-top:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:10px 18px}
+  .nav-links a:not(.nav-cta){display:none}
+  .page-head{padding:44px 0 18px}
+  .ver-body li{font-size:14.4px}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="夜暄 首页">
+      <div class="seal"><img src="assets/icon-180.png" alt="夜暄图标"></div>
+      <div><b>夜暄</b><small>传统术数排盘</small></div>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#daily">每日文案</a>
+      <a href="index.html#shots">界面</a>
+      <a href="index.html#download">下载</a>
+      <a class="cur" href="changelog.html" aria-current="page">更新日志</a>
+      <a class="nav-cta" href="https://yexuan-official.app.workbuddy.host/app/index.html?sharecode=CXJ5XZ5Y3A" target="_blank" rel="noopener">网页版 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <span class="kicker">Changelog</span>
+    <h1>更新日志</h1>
+    <p>夜暄的每次更新都记在这里。当前版本 <b>v1.2.0</b>，最近更新于 2026-12-21。已安装桌面版的用户可在应用内「帮助 → 检查更新」升级。</p>
+    <div class="back-row">
+      <a class="btn btn-hot" href="index.html#download">下载最新版 v1.2.0 →</a>
+      <a class="btn btn-ghost" href="index.html">← 返回官网首页</a>
+    </div>
+  </div>
+  <div class="wrap logs">
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.2.0</span>
+        <span class="ver-date">2026-12-21</span>
+        <span class="ver-tag">当前版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>内容扩充 · 古注选录 / 历史筮例 / 卦象结构 / 字词训诂</h2>
+        <ul>
+        <li>新增「古注选录」：六十四卦每卦收录魏王弼注与唐孔颖达疏各一至二条，原文逐字取自公版古籍《周易正义》（维基文库），并配本站原创白话导读；来源不明的条目一律留空，不作编造。</li>
+        <li>新增「历史筮例」：收录《左传》筮例与典故十三则（陈完筮仕、毕万筮仕、穆姜筮随、崔杼筮娶、南蒯枚筮、蔡墨论龙等），原文为公版《春秋左氏传》逐字摘录，附本站原创的背景与启发说明。</li>
+        <li>新增「字词训诂」：每卦一至二个关键字，先列公版《说文解字》原文（逐字摘录自维基文库），再配本站自撰的简短释义，不采用任何现代辞书条目。</li>
+        <li>新增「卦象结构」：错卦、综卦、互卦与各爻当位、得中、中正、有应、无比、承刚、乘刚等属性由程序按卦画自动计算，解释文字全部为本站原创。</li>
+        <li>解卦详解页与卦典详情页改为多卡片版式：白话总览 → 卦象结构 → 分项参考 → 古注选录 → 历史筮例 → 字词训诂 → 经传原文，标签统一为「卦象结构 / 文化解读 / 思维参考 / 古注选录 / 历史筮例 / 字词训诂」。</li>
+        <li>八字面板标题去除营销化措辞，改为「四柱排盘 · 命盘参考」。</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.1.3</span>
+        <span class="ver-date">2026-12-21</span>
+        <span class="ver-tag old">历史版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>内容来源合规整改 · 公版经传 + 原创白话</h2>
+        <ul>
+        <li>移除来源不明、未获授权的现代解卦文本与整理资料；周易与卦典改为公版《周易》卦辞、爻辞、彖传、象传原文，搭配本站基于公版经传重新撰写的原创白话总评与七类文化参考。</li>
+        <li>每日文案中 51 句现代作家、影视台词与外国诗歌译文替换为本站原创句子；保留公版古诗文与已过版权期的民国作者短句（316 句公版 + 204 句原创）。</li>
+        <li>定位统一为「周易卦象文化解读 / 思维参考 / 娱乐体验」：首页、五个结果页与卦典弹窗新增统一免责声明，全站文案统一改为文化解读式表述，不再出现营销化断言与预测类措辞。</li>
+        <li>新增 THIRD_PARTY_NOTICES.md，补全 lunar-javascript（MIT）与 qingshano/yijing-data（MIT）署名及许可全文；《免责声明与内容来源》页同步更新。</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.1.2</span>
+        <span class="ver-date">2026-12-21</span>
+        <span class="ver-tag old">历史版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>应用内一键更新</h2>
+        <ul>
+        <li>检查更新后弹出「立即更新 / 稍后再说」；选「立即更新」直接在应用内从官网下载、解压、覆盖旧文件并自动重启，不再跳转浏览器。</li>
+        <li>更新时有进度窗显示下载百分比与各阶段状态，主窗口任务栏同步显示进度；更新失败会说明具体原因，并保留「前往官网下载」的退路。</li>
+        <li>更新完成后自动清理这次下载的安装包与解压临时目录；你的设置、窗口位置和每日文案抽牌记录都会保留。</li>
+        <li>官网新增《免责声明与内容来源》页；软件「关于」、页面页脚与官网同步写明：非营利、免费、无广告、无付费解卦，结果仅供文化研习参考，并提醒警惕任何以「改运」「消灾」为名索要钱财的行为。</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.1.1</span>
+        <span class="ver-date">2026-12-21</span>
+        <span class="ver-tag old">历史版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>页头副标题更新</h2>
+        <ul>
+        <li>页头标题下的小字换成「天下之物，皆以有为生。有之所始，以无为本。」（王弼《老子注》）</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.1.0</span>
+        <span class="ver-date">2026-12-21</span>
+        <span class="ver-tag old">历史版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>起卦自下而上 · 检查更新</h2>
+        <ul>
+        <li>摇卦槽位与周易结果页的「六掷记录」改为自上而下按 上爻 → 初爻 排列，标明「自下而上（初爻起）」，与成卦方向一致。</li>
+        <li>修复窄栏下三枚铜钱一行被裁切的问题。</li>
+        <li>启动时静默向官网查询一次版本号，有新版本时提醒一次，同一版本不重复打扰；「帮助」菜单新增「检查更新」。</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.0.0</span>
+        <span class="ver-date">2026-12-20</span>
+        <span class="ver-tag old">历史版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>夜暄桌面版首发</h2>
+        <ul>
+        <li>周易占筮、六爻纳甲、梅花易数、奇门遁甲、八字命盘、六十四卦典六大模块打包成 Windows 桌面软件，离线可用，数据只留本机。</li>
+        <li>卦爻辞原文配白话总评与分项参考，每页附口径说明；六爻、梅花、奇门、八字同样带白话解读。</li>
+        <li>页头「每日文案」520 句：单击复制、双击换一句，按日随机不重复，跨天自动更新；另提供网页版在线使用。</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <div class="seal"><img src="assets/icon-180.png" alt="夜暄"></div>
+      <div><b>夜暄</b><small>传统术数排盘</small></div>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#daily">每日文案</a>
+      <a href="index.html#download">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://yexuan-official.app.workbuddy.host/app/index.html?sharecode=CXJ5XZ5Y3A" target="_blank" rel="noopener">网页版</a>
+    </nav>
+    <p class="foot-note">© 2026 夜暄 · 传统术数排盘 &nbsp;|&nbsp; 本站内容为传统文化研究与学习之用，不构成任何决策建议。</p>
+  </div>
+</footer>
+</body>
+</html>
