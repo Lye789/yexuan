@@ -13,6 +13,7 @@
 
 | 入口 | 地址 |
 |---|---|
+| **短链接** | <https://v.gd/yexuan>（指向官网首页，好记好分享） |
 | 官网首页 | <https://yexuan-official.app.workbuddy.host/?sharecode=CXJ5XZ5Y3A> |
 | 网页版（在线即用） | <https://yexuan-official.app.workbuddy.host/app/index.html?sharecode=CXJ5XZ5Y3A> |
 | Windows 安装包（约 105.8 MB，绿色免安装） | <https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A> |
