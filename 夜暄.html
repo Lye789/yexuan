@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>夜暄 · 周易卦象文化解读（周易 / 六爻 / 梅花 / 奇门 / 八字）</title>
 <meta name="description" content="夜暄：离线可用的周易卦象文化解读工具，含《周易》六十四卦经传原文与本站原创白话、六爻纳甲、梅花易数、奇门遁甲、八字命盘的文化解读与思维参考，仅供文化参考与娱乐体验。">
+<meta name="theme-color" content="#f2ead9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="夜暄">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* ============ 夜暄 · 样式 ============ */
 :root{
@@ -935,6 +942,14 @@ dialog.asp-card,.asp-card.fold{display:block}
 <footer>
   <div class="f-orn">◆</div>
   夜暄 · 非营利周易卦象文化解读工具　|　免费使用，无广告、无付费解卦；解读结果仅供传统文化研习参考与娱乐，不构成医疗、法律、投资或任何现实决策依据；请警惕任何以“改运”“消灾”为名索要钱财的行为。
+
+  <div style="margin-top:14px;font-size:12px;color:inherit;opacity:.9">
+    本站总访问量
+    <img src="https://count.getloli.com/get/@yexuan-official?theme=rule34" alt="访问量统计"
+         style="height:26px;vertical-align:middle;margin:0 4px"
+         onerror="this.onerror=null;this.parentNode.querySelector('.cnt-fallback').style.display='inline'">
+    <span class="cnt-fallback" style="display:none;color:var(--ink3,#8c8172)">计数器加载中…</span>
+  </div>
 </footer>
 
 <div class="modal" id="modal" aria-hidden="true">
@@ -4895,6 +4910,11 @@ window.XJ_DAILY = [
   })();
 })();
 
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
 </script>
 </body>
 </html>
