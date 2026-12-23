@@ -327,20 +327,26 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         '<div style="font-size:21px;font-weight:700;letter-spacing:.06em;margin-bottom:10px">夜暄 v' + esc(info.version) + '</div>' +
         '<div style="font-size:12.5px;line-height:1.85;color:#5d5446;text-align:left;background:rgba(169,130,63,.08);border:1px solid rgba(169,130,63,.28);border-radius:10px;padding:10px 12px;max-height:150px;overflow:auto">' + note + '</div>' +
         '<div style="font-size:11.5px;color:#8c8172;margin-top:8px">当前版本 v' + esc(CUR) + ' → 最新 v' + esc(info.version) + '</div>' +
-        '<button id="yxUpGo" style="display:block;width:100%;margin-top:14px;padding:13px 0;border:0;border-radius:12px;background:linear-gradient(135deg,#c0503a,#8a2f22);color:#f7ecd6;font-size:16px;font-weight:700;letter-spacing:.12em">更 新</button>' +
-        '<div style="display:flex;gap:10px;margin-top:10px">' +
-          '<button id="yxUpSkip" style="flex:1;padding:10px 0;border:1px solid #d9cbb1;border-radius:10px;background:transparent;color:#5d5446;font-size:13px">不再提醒</button>' +
-          '<button id="yxUpNo" style="flex:1;padding:10px 0;border:1px solid #d9cbb1;border-radius:10px;background:transparent;color:#5d5446;font-size:13px">取消</button>' +
+        '<label id="yxUpSkipLbl" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:#5d5446;cursor:pointer;-webkit-user-select:none;user-select:none">' +
+          '<input id="yxUpChk" type="checkbox" style="width:17px;height:17px;margin:0;accent-color:#a53a2b">' +
+          '<span>不再提醒（本版本）</span>' +
+        '</label>' +
+        '<div style="display:flex;gap:10px;margin-top:12px">' +
+          '<button id="yxUpGo" style="flex:1;padding:12px 0;border:0;border-radius:12px;background:linear-gradient(135deg,#c0503a,#8a2f22);color:#f7ecd6;font-size:15.5px;font-weight:700;letter-spacing:.12em">更 新</button>' +
+          '<button id="yxUpNo" style="flex:1;padding:12px 0;border:1px solid #d9cbb1;border-radius:10px;background:transparent;color:#5d5446;font-size:14px">取 消</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(mask);
     function close() { if (mask && mask.parentNode) mask.parentNode.removeChild(mask); }
-    mask.querySelector('#yxUpNo').onclick = close;
-    mask.querySelector('#yxUpSkip').onclick = function () {
-      try { localStorage.setItem(SKIP_KEY, info.version); } catch (e) {}
-      close();
-    };
+    function skipNow() {
+      var c = mask.querySelector('#yxUpChk');
+      if (c && c.checked) {
+        try { localStorage.setItem(SKIP_KEY, info.version); } catch (e) {}
+      }
+    }
+    mask.querySelector('#yxUpNo').onclick = function () { skipNow(); close(); };
     mask.querySelector('#yxUpGo').onclick = function () {
+      skipNow();
       location.href = info.apk || 'https://github.com/Lye789/yexuan/releases/latest';
     };
   }
