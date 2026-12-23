@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>夜暄 · 周易卦象文化解读（周易 / 六爻 / 梅花 / 奇门 / 八字）</title>
 <meta name="description" content="夜暄：离线可用的周易卦象文化解读工具，含《周易》六十四卦经传原文与本站原创白话、六爻纳甲、梅花易数、奇门遁甲、八字命盘的文化解读与思维参考，仅供文化参考与娱乐体验。">
+<meta name="theme-color" content="#f2ead9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="夜暄">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /*__STYLE__*/
 </style>
@@ -266,6 +273,16 @@
 <footer>
   <div class="f-orn">◆</div>
   夜暄 · 非营利周易卦象文化解读工具　|　免费使用，无广告、无付费解卦；解读结果仅供传统文化研习参考与娱乐，不构成医疗、法律、投资或任何现实决策依据；请警惕任何以“改运”“消灾”为名索要钱财的行为。
+
+  <div style="margin-top:14px;font-size:12px;color:inherit;opacity:.9">
+    本站总访问量
+    <img src="https://count.getloli.com/get/@yexuan-official?theme=rule34" alt="访问量统计"
+         style="height:26px;vertical-align:middle;margin:0 4px"
+         onerror="this.onerror=null;this.parentNode.style.display='none'">
+  </div>
+  <div style="margin-top:8px;font-size:11.5px;letter-spacing:.08em">
+    <a href="https://yexuan-official.app.workbuddy.host/disclaimer.html?sharecode=CXJ5XZ5Y3A" target="_blank" rel="noopener" style="color:var(--red,#a53a2b)">免责声明与内容来源</a>　·　<a href="https://github.com/Lye789/yexuan" target="_blank" rel="noopener" style="color:var(--red,#a53a2b)">GitHub 开源仓库</a>　·　<a href="https://v.gd/yexuan" target="_blank" rel="noopener" style="color:var(--red,#a53a2b)">官网</a>
+  </div>
 </footer>
 
 <div class="modal" id="modal" aria-hidden="true">
@@ -278,5 +295,69 @@
 <div class="toast" id="toast"></div>
 
 <!--__SCRIPTS__-->
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+<script>
+(function () {
+  /* ---- 安卓 App 内自动检查更新（仅 WebView 生效；网页/桌面版不弹） ---- */
+  var UA = navigator.userAgent || '';
+  if (!/Android/i.test(UA) || !/\bwv\b/i.test(UA)) return;
+  var CUR = '{{APP_VERSION}}';
+  var API = 'https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A';
+  var SKIP_KEY = 'yx_android_skip_update';
+  function cmp(a, b) {
+    var pa = String(a || '0').split('.').map(function (x) { return parseInt(x, 10) || 0; });
+    var pb = String(b || '0').split('.').map(function (x) { return parseInt(x, 10) || 0; });
+    for (var i = 0; i < 3; i++) { var d = (pa[i] || 0) - (pb[i] || 0); if (d) return d > 0 ? 1 : -1; }
+    return 0;
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function show(info) {
+    if (document.getElementById('yxUpdateMask')) return;
+    var mask = document.createElement('div');
+    mask.id = 'yxUpdateMask';
+    mask.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(20,12,30,.55);display:flex;align-items:center;justify-content:center;padding:22px';
+    var note = esc(info.notes || '（本次更新暂无说明）');
+    mask.innerHTML =
+      '<div style="width:100%;max-width:340px;background:#f7f0e0;border:1px solid #d9cbb1;border-radius:18px;box-shadow:0 24px 60px rgba(30,15,10,.45);padding:22px 20px 16px;color:#241f19;text-align:center;font-family:inherit">' +
+        '<div style="font-size:12px;letter-spacing:.24em;color:#a9823f;margin-bottom:8px">发 现 新 版 本</div>' +
+        '<div style="font-size:21px;font-weight:700;letter-spacing:.06em;margin-bottom:10px">夜暄 v' + esc(info.version) + '</div>' +
+        '<div style="font-size:12.5px;line-height:1.85;color:#5d5446;text-align:left;background:rgba(169,130,63,.08);border:1px solid rgba(169,130,63,.28);border-radius:10px;padding:10px 12px;max-height:150px;overflow:auto">' + note + '</div>' +
+        '<div style="font-size:11.5px;color:#8c8172;margin-top:8px">当前版本 v' + esc(CUR) + ' → 最新 v' + esc(info.version) + '</div>' +
+        '<button id="yxUpGo" style="display:block;width:100%;margin-top:14px;padding:13px 0;border:0;border-radius:12px;background:linear-gradient(135deg,#c0503a,#8a2f22);color:#f7ecd6;font-size:16px;font-weight:700;letter-spacing:.12em">更 新</button>' +
+        '<div style="display:flex;gap:10px;margin-top:10px">' +
+          '<button id="yxUpSkip" style="flex:1;padding:10px 0;border:1px solid #d9cbb1;border-radius:10px;background:transparent;color:#5d5446;font-size:13px">不再提醒</button>' +
+          '<button id="yxUpNo" style="flex:1;padding:10px 0;border:1px solid #d9cbb1;border-radius:10px;background:transparent;color:#5d5446;font-size:13px">取消</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(mask);
+    function close() { if (mask && mask.parentNode) mask.parentNode.removeChild(mask); }
+    mask.querySelector('#yxUpNo').onclick = close;
+    mask.querySelector('#yxUpSkip').onclick = function () {
+      try { localStorage.setItem(SKIP_KEY, info.version); } catch (e) {}
+      close();
+    };
+    mask.querySelector('#yxUpGo').onclick = function () {
+      location.href = info.apk || 'https://github.com/Lye789/yexuan/releases/latest';
+    };
+  }
+  function check() {
+    fetch(API, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var j = JSON.parse(t);
+      if (!j || typeof j.version !== 'string' || !/^\d+(\.\d+){0,2}$/.test(j.version.trim())) return;
+      var rv = j.version.trim();
+      if (cmp(rv, CUR) <= 0) return;
+      var skip = '';
+      try { skip = localStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
+      if (skip === rv) return;
+      show({ version: rv, notes: j.notes || '', apk: j.apk || '' });
+    }).catch(function () {});
+  }
+  setTimeout(check, 1800);
+})();
+</script>
 </body>
 </html>

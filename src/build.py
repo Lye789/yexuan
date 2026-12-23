@@ -37,6 +37,9 @@ for label, path in scripts:
 scripts_html = '\n'.join(parts)
 
 html = html.replace('/*__STYLE__*/', css).replace('<!--__SCRIPTS__-->', scripts_html)
+import json as _json
+_pkg = _json.load(open(os.path.join(BASE, 'desktop', 'package.json'), encoding='utf-8'))
+html = html.replace('{{APP_VERSION}}', str(_pkg.get('version', '0.0.0')))
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
     f.write(html)
 print('built', OUT, round(len(html.encode('utf-8')) / 1024, 1), 'KB')

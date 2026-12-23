@@ -2,5 +2,6 @@
   "version": "1.2.0",
   "date": "2026-12-21",
   "notes": "v1.2.0 内容扩充：新增「卦象结构」（错卦/综卦/互卦与爻位当位、中正、承乘比应自动计算）、「古注选录」（64 卦王弼注 + 孔颖达疏，逐字摘自公版《周易正义》）、「历史筮例」（《左传》13 则）、「字词训诂」（《说文解字》原文 + 原创释义）；解卦页与卦典弹窗升级为多卡片版式；八字面板改为「命盘参考」；新增安卓 APK 与手机网页版。",
-  "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A"
+  "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A",
+  "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.2.0/yexuan-v1.2.0.apk"
 }
