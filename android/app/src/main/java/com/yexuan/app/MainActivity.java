@@ -1,8 +1,12 @@
 package com.yexuan.app;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -20,10 +24,32 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
         s.setTextZoom(100);
-        web.setWebViewClient(new WebViewClient());
+        s.setSupportMultipleWindows(false);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return handleUrl(request.getUrl().toString());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleUrl(url);
+            }
+        });
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private boolean handleUrl(String url) {
+        if (url == null) return true;
+        if (url.startsWith("file:///android_asset/")) return false;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            // no browser available
+        }
+        return true;
     }
 
     @Override
