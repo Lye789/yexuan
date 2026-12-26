@@ -1,7 +1,7 @@
 {
   "version": "1.3.8",
   "date": "2026-12-26",
-  "notes": "v1.3.8：百签全部随机洗牌重排；上上签固定落在 88、66、68、86、99、1、55、8、77、6（另补 18、98），上上签序号一律不含数字 4；上 28 / 中 45 / 下 15 随机分布。",
+  "notes": "v1.3.8 百签洗牌：重新打乱百签的顺序，100 支签的签号全部随机重排，签文顺序焕然一新，抽到好签的运气一分不减。",
   "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A",
   "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.8/yexuan-v1.3.8.apk"
 }
