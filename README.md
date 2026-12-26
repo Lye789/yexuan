@@ -7,7 +7,7 @@
 > **官网入口**：<https://yexuan-official.app.workbuddy.host/?sharecode=CXJ5XZ5Y3A>
 > 本仓库根目录的 [`index.html`](index.html) 就是**官网跳转入口**：部署到 GitHub Pages 或直接打开，会自动跳转到上面的官网地址（并附网页版、下载、更新日志三个备用按钮）。
 
-当前版本：**v1.3.5**（2026-12-26）
+当前版本：**v1.3.6**（2026-12-26）
 
 ## 官网与下载
 
@@ -17,7 +17,7 @@
 | 官网首页 | <https://yexuan-official.app.workbuddy.host/?sharecode=CXJ5XZ5Y3A> |
 | 网页版（在线即用） | <https://yexuan-official.app.workbuddy.host/app/index.html?sharecode=CXJ5XZ5Y3A> |
 | Windows 安装包（约 105.8 MB，绿色免安装） | <https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A> |
-| 安卓 APK（约 0.4 MB，手机浏览器下载安装） | <https://github.com/Lye789/yexuan/releases/download/android-v1.3.5/yexuan-v1.3.5.apk> |
+| 安卓 APK（约 0.4 MB，手机浏览器下载安装） | <https://github.com/Lye789/yexuan/releases/download/android-v1.3.6/yexuan-v1.3.6.apk> |
 | 更新日志 | <https://yexuan-official.app.workbuddy.host/changelog.html?sharecode=CXJ5XZ5Y3A> |
 | 免责声明与内容来源 | <https://yexuan-official.app.workbuddy.host/disclaimer.html?sharecode=CXJ5XZ5Y3A> |
 | 版本清单（桌面版检查更新用） | <https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A> |
@@ -26,7 +26,7 @@
 
 ## 功能
 
-- **今日运势（v1.3.5 百签）**：每日一签，摇签筒抽签得今日运势签；传统百签 100 支（上上签 6、上签 24、中签 55、下签 15），等概率抽得；全部为本站原创签文（签诗 + 解曰 + 宜忌 + 幸运色/数字/方位），当天结果本机保留，可重抽娱乐。
+- **今日运势（v1.3.6 百签）**：每日一签，摇签筒抽签得今日运势签；传统百签 100 支（上上签 12、上签 28、中签 45、下签 15），等概率抽得；全部为本站原创签文（签诗 + 解曰 + 宜忌 + 幸运色/数字/方位），当天结果本机保留，可重抽娱乐。
 - **黄历（v1.3.0）**：今日或任选日期，农历干支、建除值日、值神（黄道/黑道）、宜忌词条、冲煞、喜神/财神/福神方位、吉神凶煞与十二时辰吉凶（lunar-javascript 推算）。
 - **周易占筮**：逐爻掷铜钱起卦，摇卦槽位与六掷记录自下而上排列（初爻在最下），按时间/铜钱成卦；卦辞、彖传、大象、爻辞、小象均为公版《周易》原文，另配本站原创白话总评与七类文化参考（事业、财运、情感、学业、健康、出行、心态）。
 - **六爻纳甲**：装卦、用神分析与白话小结（传统京房纳甲规则推演 + 本站原创文案）。
