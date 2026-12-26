@@ -110,6 +110,7 @@ def main():
         '{{APP_SIZE}}': mb(dir_size(APP_DIR)),
         '{{DATE}}': datetime.date.today().strftime('%Y-%m-%d'),
         '{{WEB_URL}}': WEB_URL,
+        '{{APK_URL}}': 'https://github.com/Lye789/yexuan/releases/download/android-v%s/yexuan-v%s.apk' % (ver['version'], ver['version']),
         '{{DAILY_COUNT}}': str(len(daily)),
         '{{DAILY_SRC}}': str(daily_src),
         '{{DAILY_ORIG}}': str(len(daily) - daily_src),
