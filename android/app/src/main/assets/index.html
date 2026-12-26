@@ -684,25 +684,11 @@ dialog.asp-card,.asp-card.fold{display:block}
 .asp-txt{flex:1;min-width:0;font-size:12.8px;line-height:1.7;color:var(--ink-2);margin-left:4px;padding-top:2px}
 
 /* ============ 今日运势（抽签） ============ */
-.ys-tube-box{display:flex;justify-content:center;padding:18px 0 10px}
-.ys-tube{position:relative;width:168px;height:190px;transform-origin:50% 92%}
+.ys-tube-box{display:flex;justify-content:center;padding:14px 0 6px}
+.ys-tube{width:242px;height:232px;transform-origin:50% 94%}
+.ys-tube svg{width:100%;height:100%;display:block}
 .ys-tube.shake{animation:ysShake .62s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes ysShake{0%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}28%{transform:rotate(6deg)}44%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}90%{transform:rotate(1deg)}}
-.ys-sticks{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:132px;height:92px;display:flex;justify-content:center;align-items:flex-end;z-index:1}
-.ys-sticks i{display:block;flex:none;width:10px;height:60px;margin:0 -1px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b58d49,#f2dba4 42%,#cfa966 68%,#a67f3f);border:1px solid rgba(120,86,30,.45);box-shadow:0 2px 3px rgba(70,40,10,.18)}
-.ys-sticks i:nth-child(1){height:56px;transform:rotate(-24deg) translateY(6px)}
-.ys-sticks i:nth-child(2){height:68px;transform:rotate(-16deg) translateY(3px)}
-.ys-sticks i:nth-child(3){height:78px;transform:rotate(-8deg)}
-.ys-sticks i:nth-child(4){height:84px;transform:rotate(0deg)}
-.ys-sticks i:nth-child(5){height:78px;transform:rotate(8deg)}
-.ys-sticks i:nth-child(6){height:66px;transform:rotate(16deg) translateY(3px)}
-.ys-sticks i:nth-child(7){height:54px;transform:rotate(23deg) translateY(6px)}
-.ys-tube-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100px;height:116px;border-radius:10px 10px 22px 22px / 8px 8px 18px 18px;z-index:2;display:grid;place-items:center;
-  background:linear-gradient(90deg,#611f12 0%,#96331f 20%,#c2563a 46%,#9c3522 70%,#611f12 100%);
-  box-shadow:inset 0 -12px 18px -8px rgba(40,10,5,.55),inset 0 2px 6px rgba(255,200,160,.2),0 16px 26px -14px rgba(80,25,10,.8)}
-.ys-tube-body::before{content:"";position:absolute;left:0;right:0;top:-1px;height:15px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#4a160d,#2c0d08 72%);box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 1px 0 rgba(255,190,150,.25)}
-.ys-tube-body::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,170,.3),transparent)}
-.ys-tube-label{writing-mode:vertical-rl;font-size:16px;letter-spacing:.22em;color:#f7e3c0;font-weight:700;text-shadow:0 1px 2px rgba(30,8,4,.6);margin-top:16px}
 .ys-card{border-top:3px solid var(--gold)}
 .ys-card.g3{border-top-color:var(--red)}
 .ys-top{display:flex;gap:16px;align-items:center}
@@ -806,8 +792,43 @@ dialog.asp-card,.asp-card.fold{display:block}
           <div class="ornament"><i></i><span>今 日 签 筒</span><i></i></div>
           <div class="ys-tube-box">
             <div class="ys-tube" id="ysTube" aria-hidden="true">
-              <div class="ys-sticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="ys-tube-body"><span class="ys-tube-label">夜暄签</span></div>
+              <svg viewBox="0 0 264 268" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <defs>
+                  <linearGradient id="ybStick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b58b47"/><stop offset=".38" stop-color="#f1ddaa"/><stop offset=".62" stop-color="#d9b978"/><stop offset="1" stop-color="#a37d3c"/></linearGradient>
+                  <linearGradient id="ybBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#581a10"/><stop offset=".16" stop-color="#8b2c1b"/><stop offset=".40" stop-color="#c55a3d"/><stop offset=".56" stop-color="#b84c31"/><stop offset=".82" stop-color="#7e2d1c"/><stop offset="1" stop-color="#4e160d"/></linearGradient>
+                  <linearGradient id="ybGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2f"/><stop offset=".5" stop-color="#f0d693"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient>
+                  <radialGradient id="ybMouth" cx=".5" cy=".32" r=".72"><stop offset="0" stop-color="#1f0703"/><stop offset=".8" stop-color="#3b1008"/><stop offset="1" stop-color="#57190e"/></radialGradient>
+                  <g id="ybStickG">
+                    <rect x="-5.5" y="-108" width="11" height="122" rx="5.5" fill="url(#ybStick)" stroke="#9a7638" stroke-width="1"/>
+                    <path d="M-5 -78 Q0 -74 5 -78" fill="none" stroke="#9a7638" stroke-width="1" opacity=".55"/>
+                    <path d="M-5 -40 Q0 -36 5 -40" fill="none" stroke="#9a7638" stroke-width="1" opacity=".55"/>
+                    <rect x="-2" y="-104" width="3.2" height="100" rx="1.6" fill="#fff" opacity=".16"/>
+                  </g>
+                </defs>
+                <ellipse cx="132" cy="252" rx="58" ry="8" fill="#7a4a1e" opacity=".16"/>
+                <path d="M86 112 Q132 137 178 112 L174 240 Q132 258 90 240 Z" fill="url(#ybBody)"/>
+                <ellipse cx="132" cy="112" rx="46" ry="12.5" fill="#8a2b1a"/>
+                <ellipse cx="132" cy="112" rx="46" ry="12.5" fill="none" stroke="#d8b06b" stroke-width="2"/>
+                <ellipse cx="132" cy="112" rx="38" ry="9" fill="url(#ybMouth)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(112 150) rotate(-8) scale(1 0.95)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(118 150) rotate(-3) scale(1 0.84)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(123 150) rotate(-6) scale(1 1.04)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(129 150) rotate(1) scale(1 0.90)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(135 150) rotate(4) scale(1 0.99)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(140 150) rotate(7) scale(1 0.82)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(146 150) rotate(2) scale(1 0.93)"/>
+                <use xlink:href="#ybStickG" href="#ybStickG" transform="translate(152 150) rotate(9) scale(1 1.07)"/>
+                <path d="M86 112 Q132 137 178 112 L174 240 Q132 258 90 240 Z" fill="url(#ybBody)"/>
+                <path d="M96 126 L99 232" stroke="#ffd6bd" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+                <path d="M168 126 L165 232" stroke="#2a0a05" stroke-width="5" stroke-linecap="round" opacity=".2"/>
+                <path d="M88 128 Q132 150 176 128" fill="none" stroke="url(#ybGold)" stroke-width="2.6"/>
+                <path d="M88 133 Q132 155 176 133" fill="none" stroke="url(#ybGold)" stroke-width="1"/>
+                <path d="M90 228 Q132 247 174 228" fill="none" stroke="url(#ybGold)" stroke-width="2.6"/>
+                <path d="M90 233 Q132 252 174 233" fill="none" stroke="url(#ybGold)" stroke-width="1"/>
+                <text x="132" y="176" text-anchor="middle" font-size="20" font-weight="700" fill="#f0d693">签</text>
+                <text x="132" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#f0d693">筒</text>
+                <path d="M86 112 Q132 137 178 112" fill="none" stroke="#d8b06b" stroke-width="2.4"/>
+              </svg>
             </div>
           </div>
           <div class="btn-row">
@@ -816,7 +837,7 @@ dialog.asp-card,.asp-card.fold{display:block}
           <div class="btn-row" style="margin-top:8px">
             <button class="btn ghost sm block" id="ysAgainBtn" type="button" hidden>再抽一签（娱乐）</button>
           </div>
-          <p class="hint">每日一签：点击「抽一签」摇动签筒，得今日运势签。结果当天保留（跨零点更新）；也可点「再抽一签」换着玩玩。</p>
+          <p class="hint">每日一签：点击「抽一签」摇动签筒，得今日运势签。结果当天保留（跨零点更新）；也可点「再抽一签」换着玩玩。<span id="yxChkWrap" style="display:none">　<a href="javascript:;" id="yxChkLink" style="color:var(--red);text-decoration:underline;text-underline-offset:2px">检查更新</a><span id="yxChkMsg"></span></span></p>
           <div class="note">签分上上签、上签、中签、下签四等，取传统求签形式作轻松的文化体验。签文与解语均为本站原创，仅供娱乐参考——日子过得好不好，终究靠自己的判断与行动。</div>
         </div>
       </aside>
@@ -5376,7 +5397,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* ---- 安卓 App 内自动检查更新（仅 WebView 生效；网页/桌面版不弹） ---- */
   var UA = navigator.userAgent || '';
   if (!/YexuanApp\//.test(UA) && !(/Android/i.test(UA) && /\bwv\b/i.test(UA))) return;
-  var CUR = '1.3.1';
+  var CUR = '1.3.2';
   var API = 'https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A';
   var SKIP_KEY = 'yx_android_skip_update';
   function cmp(a, b) {
@@ -5421,19 +5442,59 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       location.href = info.apk || 'https://github.com/Lye789/yexuan/releases/latest';
     };
   }
-  function check() {
-    fetch(API, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-      var j = JSON.parse(t);
-      if (!j || typeof j.version !== 'string' || !/^\d+(\.\d+){0,2}$/.test(j.version.trim())) return;
-      var rv = j.version.trim();
-      if (cmp(rv, CUR) <= 0) return;
-      var skip = '';
-      try { skip = localStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
-      if (skip === rv) return;
-      show({ version: rv, notes: j.notes || '', apk: j.apk || '' });
-    }).catch(function () {});
+  function getText(url, cb) {
+    function viaXHR() {
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', url, true);
+        x.timeout = 8000;
+        x.onreadystatechange = function () {
+          if (x.readyState === 4) cb(((x.status === 200 || x.status === 0) && x.responseText) ? x.responseText : null);
+        };
+        x.onerror = function () { cb(null); };
+        x.ontimeout = function () { cb(null); };
+        x.send();
+      } catch (e) { cb(null); }
+    }
+    if (typeof fetch === 'function') {
+      try {
+        fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (tx) { cb(tx); }).catch(viaXHR);
+      } catch (e) { viaXHR(); }
+    } else {
+      viaXHR();
+    }
   }
-  setTimeout(check, 1800);
+  function manualMsg(s) {
+    var el = document.getElementById('yxChkMsg');
+    if (el) el.textContent = s ? ' · ' + s : '';
+  }
+  function check(manual) {
+    if (manual) manualMsg('检查中…');
+    getText(API, function (t) {
+      if (!t) { if (manual) manualMsg('检查失败，请稍后再试'); return; }
+      var j;
+      try { j = JSON.parse(t); } catch (e) { if (manual) manualMsg('检查失败，请稍后再试'); return; }
+      if (!j || typeof j.version !== 'string' || !/^\d+(\.\d+){0,2}$/.test(j.version.trim())) { if (manual) manualMsg('检查失败，请稍后再试'); return; }
+      var rv = j.version.trim();
+      if (cmp(rv, CUR) <= 0) { if (manual) manualMsg('已是最新版本 v' + CUR); return; }
+      if (!manual) {
+        var skip = '';
+        try { skip = localStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
+        if (skip === rv) return;
+      }
+      manualMsg('');
+      show({ version: rv, notes: j.notes || '', apk: j.apk || '' });
+    });
+  }
+  var wrap = document.getElementById('yxChkWrap');
+  var link = document.getElementById('yxChkLink');
+  if (wrap) wrap.style.display = 'inline';
+  if (link) link.addEventListener('click', function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    check(true);
+    return false;
+  });
+  setTimeout(function () { check(false); }, 1800);
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "date": "2026-12-26",
-  "notes": "v1.3.1 体验优化：打开软件默认进入「今日运势」抽签页；签筒改版（竹签扇面 + 圆柱筒身）；安卓端更新检测强化（UA 追加 YexuanApp 标记，模拟器也能弹更新提醒）。",
+  "notes": "v1.3.2：签筒改版为朱漆描金款（细高红漆筒身 · 双金线 · 描金「签筒」· 8 签自然错落）；安卓端更新检测强化（XHR 兜底兼容老 WebView + 手动「检查更新」入口）；v1.2.0 旧版用户将收到更新提示。",
   "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A",
-  "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.1/yexuan-v1.3.1.apk"
+  "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.2/yexuan-v1.3.2.apk"
 }

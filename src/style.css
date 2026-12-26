@@ -669,25 +669,11 @@ dialog.asp-card,.asp-card.fold{display:block}
 .asp-txt{flex:1;min-width:0;font-size:12.8px;line-height:1.7;color:var(--ink-2);margin-left:4px;padding-top:2px}
 
 /* ============ 今日运势（抽签） ============ */
-.ys-tube-box{display:flex;justify-content:center;padding:18px 0 10px}
-.ys-tube{position:relative;width:168px;height:190px;transform-origin:50% 92%}
+.ys-tube-box{display:flex;justify-content:center;padding:14px 0 6px}
+.ys-tube{width:242px;height:232px;transform-origin:50% 94%}
+.ys-tube svg{width:100%;height:100%;display:block}
 .ys-tube.shake{animation:ysShake .62s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes ysShake{0%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}28%{transform:rotate(6deg)}44%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}90%{transform:rotate(1deg)}}
-.ys-sticks{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:132px;height:92px;display:flex;justify-content:center;align-items:flex-end;z-index:1}
-.ys-sticks i{display:block;flex:none;width:10px;height:60px;margin:0 -1px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b58d49,#f2dba4 42%,#cfa966 68%,#a67f3f);border:1px solid rgba(120,86,30,.45);box-shadow:0 2px 3px rgba(70,40,10,.18)}
-.ys-sticks i:nth-child(1){height:56px;transform:rotate(-24deg) translateY(6px)}
-.ys-sticks i:nth-child(2){height:68px;transform:rotate(-16deg) translateY(3px)}
-.ys-sticks i:nth-child(3){height:78px;transform:rotate(-8deg)}
-.ys-sticks i:nth-child(4){height:84px;transform:rotate(0deg)}
-.ys-sticks i:nth-child(5){height:78px;transform:rotate(8deg)}
-.ys-sticks i:nth-child(6){height:66px;transform:rotate(16deg) translateY(3px)}
-.ys-sticks i:nth-child(7){height:54px;transform:rotate(23deg) translateY(6px)}
-.ys-tube-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100px;height:116px;border-radius:10px 10px 22px 22px / 8px 8px 18px 18px;z-index:2;display:grid;place-items:center;
-  background:linear-gradient(90deg,#611f12 0%,#96331f 20%,#c2563a 46%,#9c3522 70%,#611f12 100%);
-  box-shadow:inset 0 -12px 18px -8px rgba(40,10,5,.55),inset 0 2px 6px rgba(255,200,160,.2),0 16px 26px -14px rgba(80,25,10,.8)}
-.ys-tube-body::before{content:"";position:absolute;left:0;right:0;top:-1px;height:15px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#4a160d,#2c0d08 72%);box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 1px 0 rgba(255,190,150,.25)}
-.ys-tube-body::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,170,.3),transparent)}
-.ys-tube-label{writing-mode:vertical-rl;font-size:16px;letter-spacing:.22em;color:#f7e3c0;font-weight:700;text-shadow:0 1px 2px rgba(30,8,4,.6);margin-top:16px}
 .ys-card{border-top:3px solid var(--gold)}
 .ys-card.g3{border-top-color:var(--red)}
 .ys-top{display:flex;gap:16px;align-items:center}
