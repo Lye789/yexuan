@@ -26,6 +26,7 @@ scripts = [
     ('八字命盘', os.path.join(SRC, 'bazi.js')),
     ('周易占筮', os.path.join(SRC, 'zhouyi.js')),
     ('每日文案', os.path.join(SRC, 'daily.js')),
+    ('今日运势·百签续（25~100 签）', os.path.join(SRC, 'yunshi_lots.js')),
     ('今日运势（抽签）', os.path.join(SRC, 'yunshi.js')),
     ('黄历', os.path.join(SRC, 'huangli.js')),
     ('界面交互', os.path.join(SRC, 'app.js')),

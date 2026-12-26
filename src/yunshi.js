@@ -41,6 +41,12 @@
     { n: 24, g: 0, t: '收网补舟', p: ['网有漏洞舟有痕', '先修百备后出门', '轻举妄动易失利', '稳字当头保平安'], j: '准备不足，先修补再出发。检查疏漏、留好后手，稳健比速度重要。', yi: ['检查备份', '补齐短板', '守成为上'], ji: ['冒险试探', '借钱周转'], c: '土黄', num: '2', d: '西南' }
   ];
 
+  /* 合并 25~100 续签（yunshi_lots.js），共 100 支：上上6 / 上24 / 中55 / 下15 */
+  if (window.YUNSHI_EXTRA && window.YUNSHI_EXTRA.length) {
+    LOTS = LOTS.concat(window.YUNSHI_EXTRA);
+    LOTS.sort(function (a, b) { return a.n - b.n; });
+  }
+
   var KEY = 'yx_daily_lot_v1';
 
   function todayStr() {
@@ -50,14 +56,8 @@
   }
 
   function pickLot() {
-    /* 权重：上上 14% / 上 36% / 中 38% / 下 12% */
-    var r = Math.random();
-    var pool;
-    if (r < 0.14) pool = LOTS.slice(0, 4);
-    else if (r < 0.50) pool = LOTS.slice(4, 12);
-    else if (r < 0.88) pool = LOTS.slice(12, 20);
-    else pool = LOTS.slice(20, 24);
-    return pool[Math.floor(Math.random() * pool.length)];
+    /* 传统百签：100 支等概率抽取（签等占比即支数占比：上上6 / 上24 / 中55 / 下15） */
+    return LOTS[Math.floor(Math.random() * LOTS.length)];
   }
 
   function loadToday() {
