@@ -40,16 +40,50 @@
 
 <nav class="tabs" id="tabs">
   <div class="tabs-inner">
+    <button class="tab" data-view="yunshi">今日运势<small>YUN SHI</small></button>
     <button class="tab active" data-view="zhouyi">周易占筮<small>ZHOUYI</small></button>
     <button class="tab" data-view="liuyao">六爻纳甲<small>LIUYAO</small></button>
     <button class="tab" data-view="meihua">梅花易数<small>MEIHUA</small></button>
     <button class="tab" data-view="qimen">奇门遁甲<small>QIMEN</small></button>
     <button class="tab" data-view="bazi">八字命盘<small>BAZI</small></button>
     <button class="tab" data-view="gudian">六十四卦典<small>GUA DIAN</small></button>
+    <button class="tab" data-view="huangli">黄历<small>HUANG LI</small></button>
   </div>
 </nav>
 
 <main>
+  <!-- ============ 今日运势（抽签） ============ -->
+  <section class="view" id="view-yunshi">
+    <div class="layout">
+      <aside class="card panel">
+        <div class="card-pad">
+          <div class="ornament"><i></i><span>今 日 签 筒</span><i></i></div>
+          <div class="ys-tube-box">
+            <div class="ys-tube" id="ysTube" aria-hidden="true">
+              <div class="ys-sticks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ys-tube-body"><span>夜暄签</span></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn red block" id="ysDrawBtn" type="button">抽 一 签</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn ghost sm block" id="ysAgainBtn" type="button" hidden>再抽一签（娱乐）</button>
+          </div>
+          <p class="hint">每日一签：点击「抽一签」摇动签筒，得今日运势签。结果当天保留（跨零点更新）；也可点「再抽一签」换着玩玩。</p>
+          <div class="note">签分上上签、上签、中签、下签四等，取传统求签形式作轻松的文化体验。签文与解语均为本站原创，仅供娱乐参考——日子过得好不好，终究靠自己的判断与行动。</div>
+        </div>
+      </aside>
+      <div class="result-wrap" id="ysResult">
+        <div class="empty">
+          <div class="glyph seal-glyph">签</div>
+          <h3>今 日 运 势</h3>
+          <p>心诚则灵，轻摇签筒。点击左侧「抽一签」，得今日运势签：签等、签诗、解曰、宜忌与幸运小提示。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 周易 ============ -->
   <section class="view active" id="view-zhouyi">
     <div class="layout">
@@ -265,6 +299,33 @@
           </div>
         </div>
         <div class="gd-grid" id="gdGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 黄历 ============ -->
+  <section class="view" id="view-huangli">
+    <div class="layout">
+      <aside class="card panel">
+        <div class="card-pad">
+          <div class="ornament"><i></i><span>择 日 查 黄 历</span><i></i></div>
+          <div class="field">
+            <label>查看日期</label>
+            <input type="date" id="hlDate">
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost sm" id="hlTodayBtn" type="button">回 到 今 天</button>
+          </div>
+          <p class="hint">默认显示今日黄历，可改日期查看任意一天：农历、干支、宜忌、值神、冲煞、神位方位、吉神凶煞与十二时辰吉凶。</p>
+          <div class="note">黄历宜忌属传统民俗文化内容，仅供参考与研习，不构成任何现实决策依据。好日子是过出来的，不是挑出来的。</div>
+        </div>
+      </aside>
+      <div class="result-wrap" id="hlResult">
+        <div class="empty">
+          <div class="glyph seal-glyph">历</div>
+          <h3>今 日 黄 历</h3>
+          <p>选择左侧日期，查看当日农历、干支、宜忌、冲煞方位与十二时辰吉凶。</p>
+        </div>
       </div>
     </div>
   </section>

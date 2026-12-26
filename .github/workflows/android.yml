@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'desktop/package.json'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -15,6 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read version
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('desktop/package.json',encoding='utf-8'))['version'])")
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "APK_NAME=yexuan-v${VER}.apk" >> "$GITHUB_ENV"
+          echo "TAG=android-v${VER}" >> "$GITHUB_ENV"
+          echo "building v$VER -> $APK_NAME ($TAG)"
 
       - uses: actions/setup-java@v4
         with:
@@ -30,22 +39,22 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk yexuan-v1.2.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: yexuan-apk
-          path: yexuan-v1.2.0.apk
+          path: ${{ env.APK_NAME }}
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view android-v1.2.0 >/dev/null 2>&1; then
-            gh release upload android-v1.2.0 yexuan-v1.2.0.apk --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --clobber
           else
-            gh release create android-v1.2.0 yexuan-v1.2.0.apk \
-              --title "夜暄 Android APK v1.2.0" \
-              --notes "夜暄手机版安装包：WebView 壳内置完整单文件 夜暄.html，离线可摇卦查卦典。debug 签名，安装时需在手机允许「未知来源应用」。"
+            gh release create "$TAG" "$APK_NAME" \
+              --title "夜暄 Android APK v${VER}" \
+              --notes "夜暄手机版安装包 v${VER}：WebView 壳内置完整单文件 夜暄.html，离线可用，启动自动检查更新。debug 签名，安装时需在手机允许「未知来源应用」。"
           fi

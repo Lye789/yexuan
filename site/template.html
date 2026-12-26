@@ -133,6 +133,8 @@ h2.sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw
 .mod:nth-child(4) .mod-ico{background:linear-gradient(135deg,#d9c8ff,#b79cff 55%,#ff9fc8);color:#1c0d33}
 .mod:nth-child(5) .mod-ico{background:linear-gradient(135deg,#ffe2c2,#ffb7a8 55%,#e9a6ff)}
 .mod:nth-child(6) .mod-ico{background:linear-gradient(135deg,#f3dcc0,#e6b98f 55%,#ffb2c8)}
+.mod:nth-child(7) .mod-ico{background:linear-gradient(135deg,#ffd9c2,#ffb199 55%,#ffd08a)}
+.mod:nth-child(8) .mod-ico{background:linear-gradient(135deg,#d8e6ff,#aec9ff 55%,#d3b8ff);color:#10203a}
 .mod h3{font-family:var(--serif);font-size:21px;letter-spacing:2px;display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
 .mod h3 small{font-family:var(--sans);font-size:10.5px;letter-spacing:3px;color:var(--dim);font-weight:500}
 .mod p{color:var(--muted);font-size:14.5px;line-height:1.75}
@@ -294,7 +296,7 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
   *{animation:none!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}
 }
-.legal-banner{margin:14px 0 0;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05);color:#d8cfe8;font-size:12.8px;line-height:1.85}
+.legal-banner{margin:14px 0 24px;padding:13px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05);color:#d8cfe8;font-size:12.8px;line-height:1.9}
 .legal-banner b{color:var(--gold);margin-right:6px;letter-spacing:.08em}
 </style>
 </head>
@@ -314,6 +316,7 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
       <a href="#shots">界面</a>
       <a href="#download">下载</a>
       <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/Lye789/yexuan" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="nav-cta" href="{{WEB_URL}}" target="_blank" rel="noopener">网页版 ↗</a>
     </nav>
   </div>
@@ -326,7 +329,7 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
       <div class="hero-copy" data-reveal>
         <span class="eyebrow"><i></i>离线可用 · 无需注册 · 周易卦象文化解读 · 思维参考 · 娱乐体验</span>
         <h1>夜暄</h1>
-        <p class="hero-sub">周易占筮 · 六爻纳甲 · 梅花易数<br>奇门遁甲 · 八字命盘 · 六十四卦典</p>
+        <p class="hero-sub">今日运势 · 周易占筮 · 六爻纳甲<br>梅花易数 · 奇门遁甲 · 八字命盘 · 六十四卦典 · 黄历</p>
         <p class="desc">一款放在桌面上就能用的周易卦象文化解读软件。六十四卦经传原文配本站原创白话，时家奇门转盘拆补、八字命盘文化解读、铜钱逐爻起卦……全部在本机计算，断网也能用；页头还藏着一枚「每日文案」小胶囊，520 句陪你过每一天。</p>
         <p class="legal-banner"><b>免责声明</b>本工具基于《周易》文本作文化与哲学意涵解读，仅供文化参考与娱乐体验，不构成对未来吉凶的预测，不提供改运消灾服务。</p>
         <div class="cta-row">
@@ -355,11 +358,17 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
   <section class="sec" id="features">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <span class="kicker">六大模块</span>
-        <h2 class="sec-title">一盘在手，六术俱全</h2>
-        <p class="lead">从起卦到读卦、从排盘到文化解读，六种传统体系各按本家规矩推演，并各自标明口径，不会把周易、六爻、梅花的思路混为一谈。</p>
+        <span class="kicker">八大模块</span>
+        <h2 class="sec-title">一盘在手，八事俱备</h2>
+        <p class="lead">从抽签问运、起卦读卦，到排盘解读、择日查历——八项功能各按本家规矩推演，并各自标明口径，不会把周易、六爻、梅花的思路混为一谈。</p>
       </div>
       <div class="mods">
+        <article class="mod" data-reveal>
+          <div class="mod-ico">运</div>
+          <h3>今日运势<small>YUNSHI</small></h3>
+          <p>每日一签：轻摇签筒抽得今日运势签，分上上签、上签、中签、下签四等，附签诗、解曰、宜忌与幸运小提示，当天保留可重抽。</p>
+          <div class="tags"><span>每日一签</span><span>四等签</span><span>原创签文</span></div>
+        </article>
         <article class="mod" data-reveal>
           <div class="mod-ico">易</div>
           <h3>周易占筮<small>ZHOUYI</small></h3>
@@ -395,6 +404,12 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
           <h3>六十四卦典<small>GUADIAN</small></h3>
           <p>六十四卦全收录，可按卦名、卦象、宫位检索；每卦含卦辞爻辞、原创白话解读与事业财运等七类文化参考。</p>
           <div class="tags"><span>64 卦全解</span><span>经传原文</span><span>原创白话</span></div>
+        </article>
+        <article class="mod" data-reveal>
+          <div class="mod-ico">历</div>
+          <h3>黄历<small>HUANGLI</small></h3>
+          <p>今日或任选日期：农历干支、建除值日、值神黄黑道、宜忌词条、冲煞、喜神财神福神方位与十二时辰吉凶一目了然。</p>
+          <div class="tags"><span>宜忌</span><span>冲煞方位</span><span>时辰吉凶</span></div>
         </article>
       </div>
     </div>
@@ -527,6 +542,21 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
           </div>
         </div>
       </div>
+      <div class="web-card" data-reveal style="margin-top:26px">
+        <div>
+          <span class="kicker">手机下载 · 安卓 APK / 苹果主屏幕</span>
+          <h3>手机下载：安卓装 APK，苹果加主屏幕</h3>
+          <p>下载 APK 安装包（约 0.4 MB，内置完整离线页面，全屏运行、断网可用）。安装时如提示「未知来源应用」，在设置里允许一次即可。苹果手机请用 Safari 打开网页版，「添加到主屏幕」即成一个全屏图标 App。</p>
+          <div class="web-actions">
+            <a class="btn-web" href="https://github.com/Lye789/yexuan/releases/download/android-v1.2.0/yexuan-v1.2.0.apk" download>下载安卓 APK（v1.2.0）→</a>
+            <a class="copy-link" href="{{WEB_URL}}" target="_blank" rel="noopener">苹果 / 网页版（Safari 添加到主屏幕）</a>
+          </div>
+          <p class="web-url">安卓：手机浏览器打开本页点上方按钮下载 APK，安装时允许「未知来源应用」<br>苹果：Safari 打开网页版 → 底部「分享」→「添加到主屏幕」</p>
+        </div>
+        <div class="web-art" aria-hidden="true">
+          <div class="seal-big"><img src="assets/icon-512.png" alt=""></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -537,7 +567,7 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
         <div>
           <span class="kicker">网页版 · 在线即用</span>
           <h3>不想下载？打开浏览器就能用</h3>
-          <p>夜暄网页版与桌面版功能同步：同样有原创白话解读、经传原文、每日文案与六大模块。手机、平板、公司电脑都行，打开链接即可排盘，无需安装、无需注册。</p>
+          <p>夜暄网页版与桌面版功能同步：同样有原创白话解读、经传原文、每日文案、八大模块（含今日运势抽签与黄历）。手机、平板、公司电脑都行，打开链接即可排盘，无需安装、无需注册。</p>
           <div class="web-actions">
             <a class="btn-web" href="{{WEB_URL}}" target="_blank" rel="noopener">打开夜暄网页版 →</a>
             <button class="copy-link" id="copyBtn" type="button" data-url="{{WEB_URL}}">
@@ -569,9 +599,17 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 44px;colo
       <a href="#download">下载</a>
       <a href="changelog.html">更新日志</a>
       <a href="disclaimer.html">免责声明</a>
+      <a href="https://github.com/Lye789/yexuan" target="_blank" rel="noopener">GitHub</a>
       <a href="{{WEB_URL}}" target="_blank" rel="noopener">网页版</a>
     </nav>
     <p class="foot-note">© 2026 夜暄 · 传统术数排盘 &nbsp;|&nbsp; 本站为非营利传统文化研习项目，免费使用、无广告、无付费解卦；内容仅供传统文化研习参考，不构成医疗、法律、投资或任何现实决策建议；请警惕任何以「改运」「消灾」为名索要钱财的行为。</p>
+  </div>
+
+  <div style="margin-top:14px;font-size:12px;color:inherit;opacity:.9">
+    本站总访问量
+    <img src="https://count.getloli.com/get/@yexuan-official?theme=rule34" alt="访问量统计"
+         style="height:26px;vertical-align:middle;margin:0 4px"
+         onerror="this.onerror=null;this.parentNode.style.display='none'">
   </div>
 </footer>
 

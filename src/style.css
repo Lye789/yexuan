@@ -667,3 +667,76 @@ dialog.asp-card,.asp-card.fold{display:block}
 .asp-card.asp-single .asp-head{border-bottom:0;padding:10px 12px;align-items:flex-start}
 .asp-card.asp-single .asp-name{flex:none}
 .asp-txt{flex:1;min-width:0;font-size:12.8px;line-height:1.7;color:var(--ink-2);margin-left:4px;padding-top:2px}
+
+/* ============ 今日运势（抽签） ============ */
+.ys-tube-box{display:flex;justify-content:center;padding:14px 0 6px}
+.ys-tube{position:relative;width:132px;height:156px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transform-origin:50% 100%}
+.ys-tube.shake{animation:ysShake .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes ysShake{0%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}28%{transform:rotate(6deg)}44%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}90%{transform:rotate(1deg)}}
+.ys-sticks{position:relative;width:100px;height:72px;display:flex;justify-content:center;align-items:flex-end;gap:0}
+.ys-sticks i{display:block;width:9px;height:60px;margin:0 -1px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#dbbd82,#b9924c);border:1px solid #9a7636;box-shadow:inset -2px 0 0 rgba(255,255,255,.25)}
+.ys-sticks i:nth-child(1){height:52px;transform:rotate(-13deg) translateY(4px)}
+.ys-sticks i:nth-child(2){height:60px;transform:rotate(-7deg)}
+.ys-sticks i:nth-child(3){height:66px;transform:rotate(-2deg)}
+.ys-sticks i:nth-child(4){height:64px;transform:rotate(3deg)}
+.ys-sticks i:nth-child(5){height:58px;transform:rotate(9deg)}
+.ys-sticks i:nth-child(6){height:50px;transform:rotate(15deg) translateY(5px)}
+.ys-tube-body{position:relative;width:106px;height:94px;background:linear-gradient(180deg,#9c3626,#742418);border-radius:8px 8px 18px 18px / 8px 8px 14px 14px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px rgba(255,220,180,.12),0 14px 22px -14px rgba(90,30,15,.8)}
+.ys-tube-body::before{content:"";position:absolute;left:5px;right:5px;top:0;height:7px;border-radius:50%;background:rgba(40,10,5,.38)}
+.ys-tube-body span{writing-mode:vertical-rl;font-size:15px;letter-spacing:.22em;color:#f7e3c0;font-weight:700}
+.ys-card{border-top:3px solid var(--gold)}
+.ys-card.g3{border-top-color:var(--red)}
+.ys-top{display:flex;gap:16px;align-items:center}
+.ys-stamp{flex:none;width:76px;height:76px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7ecd6;line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,235,205,.35),0 10px 20px -10px rgba(90,30,20,.6)}
+.g3 .ys-stamp{background:linear-gradient(145deg,#c0503a,#8a2f22)}
+.g2 .ys-stamp{background:linear-gradient(145deg,#b9924c,#8f6a2c)}
+.g1 .ys-stamp{background:linear-gradient(145deg,#5b7b8f,#3d5c70)}
+.g0 .ys-stamp{background:linear-gradient(145deg,#8a7f72,#665c50)}
+.ys-stamp b{font-size:23px;letter-spacing:.08em}
+.ys-stamp small{font-size:11px;letter-spacing:.34em;opacity:.85;margin-top:3px}
+.ys-no{font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.ys-lot-title{margin:4px 0 2px;font-size:24px;letter-spacing:.24em}
+.ys-date{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em}
+.ys-poem{margin:16px 0 4px;padding:16px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,248,.66);text-align:center}
+.ys-poem p{margin:4px 0;font-size:17px;letter-spacing:.28em;color:var(--ink);line-height:1.9}
+.ys-jie{margin-top:14px}
+.ys-label{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:6px}
+.ys-jie p{margin:0;font-size:13.8px;line-height:1.95;color:var(--ink-2)}
+.ys-yiji{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ys-yi,.ys-ji{font-size:13px;color:var(--ink-2);line-height:1.8}
+.ys-tag{display:inline-block;min-width:22px;text-align:center;font-size:12px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:8px;color:#f7ecd6}
+.ys-yi .ys-tag{background:var(--jade)}
+.ys-ji .ys-tag{background:var(--red)}
+.ys-lucky{margin-top:14px}
+
+/* ============ 黄历 ============ */
+.hl-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hl-main{font-size:22px;font-weight:700;letter-spacing:.06em}
+.hl-main small{font-size:13px;color:var(--ink-3);font-weight:400;letter-spacing:.12em;margin-left:6px}
+.hl-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);letter-spacing:.04em;line-height:1.8}
+.hl-badge{flex:none;text-align:center;border-radius:12px;padding:8px 14px;border:1px solid var(--line);background:rgba(255,253,248,.65);line-height:1.35}
+.hl-badge b{display:block;font-size:18px;letter-spacing:.14em}
+.hl-badge span{font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+.hl-badge.good b{color:var(--jade)}
+.hl-badge.bad b{color:var(--red)}
+.hl-meta{margin-top:12px}
+.hl-yiji{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.hl-line{display:flex;gap:10px;align-items:flex-start}
+.hl-tag{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;font-weight:700;color:#f7ecd6}
+.hl-yi .hl-tag{background:linear-gradient(145deg,#4b836f,#356453)}
+.hl-ji .hl-tag{background:linear-gradient(145deg,#b54633,#8e2c20)}
+.hl-words{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+.hl-words .w{font-size:12.8px;color:var(--ink-2);background:rgba(255,253,248,.7);border:1px solid var(--line-2);border-radius:6px;padding:2px 9px;letter-spacing:.06em}
+.hl-none{font-size:12.5px;color:var(--ink-3)}
+.hl-gods{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.hl-gods b{color:var(--gold);font-weight:600;margin-right:8px;letter-spacing:.1em}
+.hl-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.hl-slot{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;background:rgba(255,253,248,.66);font-size:12px;color:var(--ink-2);min-width:0}
+.hl-slot .hs-zhi{font-weight:700;color:var(--ink)}
+.hl-slot .hs-hm{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.hl-slot .hs-gz{margin-left:auto;color:var(--ink-2)}
+.hl-slot .hs-ts{color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-slot em{font-style:normal;flex:none;font-weight:700;border-radius:5px;padding:0 5px;color:#fff}
+.hl-slot.good em{background:var(--jade)}
+.hl-slot.bad em{background:#b04a3a}
+@media(max-width:920px){.hl-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
