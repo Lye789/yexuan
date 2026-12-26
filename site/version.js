@@ -1,0 +1,2 @@
+/* 夜喧版本信息（供 App 内 <script> 读取，不受 CORS 限制） */
+window.__YX_VER__ = {"version": "1.3.3", "date": "2026-12-26", "notes": "v1.3.3 修复：安卓更新检测改用 <script> 方式拉取 version.js（MuMu 等模拟器/老 WebView 也能检测到新版本，fetch/XHR 作兜底）；网页版 PWA 缓存策略升级（页面网络优先、断网回退缓存，旧缓存自动清理）。", "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A", "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.3/yexuan-v1.3.3.apk"};

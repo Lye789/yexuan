@@ -121,6 +121,11 @@ def main():
     assert '{{' not in tpl, 'unreplaced placeholder: ' + tpl[tpl.find('{{'):tpl.find('{{') + 40]
     io.open(OUT, 'w', encoding='utf-8', newline='\n').write(tpl)
     print('site built:', OUT, len(tpl.encode('utf-8')), 'bytes; zip', rep['{{ZIP_SIZE}}'], 'app', rep['{{APP_SIZE}}'])
+    verjs_out = os.path.join(HERE, 'version.js')
+    io.open(verjs_out, 'w', encoding='utf-8', newline='\n').write(
+        '/* 夜喧版本信息（供 App 内 <script> 读取，不受 CORS 限制） */\nwindow.__YX_VER__ = ' +
+        json.dumps(ver, ensure_ascii=False) + ';\n')
+    print('version.js written:', verjs_out)
     cl_n, cl_cnt = render_changelog(ver['version'], rep['{{DATE}}'], WEB_URL)
     print('changelog built:', CL_OUT, cl_n, 'bytes;', cl_cnt, 'versions')
     dis = io.open(DIS_TPL, encoding='utf-8').read()

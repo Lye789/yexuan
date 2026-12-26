@@ -147,18 +147,33 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:32px 0 44px;colo
   <div class="wrap page-head">
     <span class="kicker">Changelog</span>
     <h1>更新日志</h1>
-    <p>夜暄的每次更新都记在这里。当前版本 <b>v1.3.2</b>，最近更新于 2026-12-26。已安装桌面版的用户可在应用内「帮助 → 检查更新」升级。</p>
+    <p>夜暄的每次更新都记在这里。当前版本 <b>v1.3.3</b>，最近更新于 2026-12-26。已安装桌面版的用户可在应用内「帮助 → 检查更新」升级。</p>
     <div class="back-row">
-      <a class="btn btn-hot" href="index.html#download">下载最新版 v1.3.2 →</a>
+      <a class="btn btn-hot" href="index.html#download">下载最新版 v1.3.3 →</a>
       <a class="btn btn-ghost" href="index.html">← 返回官网首页</a>
     </div>
   </div>
   <div class="wrap logs">
     <article class="ver">
       <div class="ver-no">
-        <span class="ver-num">v1.3.2</span>
+        <span class="ver-num">v1.3.3</span>
         <span class="ver-date">2026-12-26</span>
         <span class="ver-tag">当前版本</span>
+      </div>
+      <div class="ver-body">
+        <h2>修复 · 安卓更新检测改用 &lt;script&gt; 拉取版本（兼容模拟器 WebView）/ 网页版 PWA 缓存策略升级</h2>
+        <ul>
+        <li>安卓端自动检查更新改为主用 &lt;script&gt; 标签拉取 version.js（JSONP 式，不受 CORS 与 file:// 限制，MuMu 等模拟器 WebView 也能检测到新版本）；fetch 与 XMLHttpRequest 仅作兜底。</li>
+        <li>网页版 PWA 缓存修复：Service Worker 改版——页面（index.html）采用网络优先（有网永远最新，断网回退缓存），静态资源缓存优先；缓存版本升级为 yexuan-v1.3.3-1；旧缓存自动清理；SW 更新后自动刷新一次页面。</li>
+        <li>官网新增 version.js（由构建自动生成，与 version.json 同源同版本）。</li>
+        </ul>
+      </div>
+    </article>
+    <article class="ver">
+      <div class="ver-no">
+        <span class="ver-num">v1.3.2</span>
+        <span class="ver-date">2026-12-26</span>
+        <span class="ver-tag old">历史版本</span>
       </div>
       <div class="ver-body">
         <h2>签筒改版 · 朱漆描金 + 更新检测强化（XHR 兜底 / 手动检查）</h2>

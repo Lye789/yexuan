@@ -7,7 +7,7 @@
 > **官网入口**：<https://yexuan-official.app.workbuddy.host/?sharecode=CXJ5XZ5Y3A>
 > 本仓库根目录的 [`index.html`](index.html) 就是**官网跳转入口**：部署到 GitHub Pages 或直接打开，会自动跳转到上面的官网地址（并附网页版、下载、更新日志三个备用按钮）。
 
-当前版本：**v1.3.2**（2026-12-26）
+当前版本：**v1.3.3**（2026-12-26）
 
 ## 官网与下载
 
@@ -17,7 +17,7 @@
 | 官网首页 | <https://yexuan-official.app.workbuddy.host/?sharecode=CXJ5XZ5Y3A> |
 | 网页版（在线即用） | <https://yexuan-official.app.workbuddy.host/app/index.html?sharecode=CXJ5XZ5Y3A> |
 | Windows 安装包（约 105.8 MB，绿色免安装） | <https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A> |
-| 安卓 APK（约 0.4 MB，手机浏览器下载安装） | <https://github.com/Lye789/yexuan/releases/download/android-v1.3.2/yexuan-v1.3.2.apk> |
+| 安卓 APK（约 0.4 MB，手机浏览器下载安装） | <https://github.com/Lye789/yexuan/releases/download/android-v1.3.3/yexuan-v1.3.3.apk> |
 | 更新日志 | <https://yexuan-official.app.workbuddy.host/changelog.html?sharecode=CXJ5XZ5Y3A> |
 | 免责声明与内容来源 | <https://yexuan-official.app.workbuddy.host/disclaimer.html?sharecode=CXJ5XZ5Y3A> |
 | 版本清单（桌面版检查更新用） | <https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A> |
