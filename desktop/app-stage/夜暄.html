@@ -7237,7 +7237,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* ---- 安卓 App 内自动检查更新（仅 WebView 生效；网页/桌面版不弹） ---- */
   var UA = navigator.userAgent || '';
   if (!/YexuanApp\//.test(UA) && !(/Android/i.test(UA) && /\bwv\b/i.test(UA))) return;
-  var CUR = '1.3.6';
+  var CUR = '1.3.7';
   var API = 'https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A';
   var SKIP_KEY = 'yx_android_skip_update';
   function cmp(a, b) {
