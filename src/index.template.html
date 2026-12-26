@@ -40,8 +40,8 @@
 
 <nav class="tabs" id="tabs">
   <div class="tabs-inner">
-    <button class="tab" data-view="yunshi">今日运势<small>YUN SHI</small></button>
-    <button class="tab active" data-view="zhouyi">周易占筮<small>ZHOUYI</small></button>
+    <button class="tab active" data-view="yunshi">今日运势<small>YUN SHI</small></button>
+    <button class="tab" data-view="zhouyi">周易占筮<small>ZHOUYI</small></button>
     <button class="tab" data-view="liuyao">六爻纳甲<small>LIUYAO</small></button>
     <button class="tab" data-view="meihua">梅花易数<small>MEIHUA</small></button>
     <button class="tab" data-view="qimen">奇门遁甲<small>QIMEN</small></button>
@@ -53,15 +53,15 @@
 
 <main>
   <!-- ============ 今日运势（抽签） ============ -->
-  <section class="view" id="view-yunshi">
+  <section class="view active" id="view-yunshi">
     <div class="layout">
       <aside class="card panel">
         <div class="card-pad">
           <div class="ornament"><i></i><span>今 日 签 筒</span><i></i></div>
           <div class="ys-tube-box">
             <div class="ys-tube" id="ysTube" aria-hidden="true">
-              <div class="ys-sticks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="ys-tube-body"><span>夜暄签</span></div>
+              <div class="ys-sticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ys-tube-body"><span class="ys-tube-label">夜暄签</span></div>
             </div>
           </div>
           <div class="btn-row">
@@ -85,7 +85,7 @@
   </section>
 
   <!-- ============ 周易 ============ -->
-  <section class="view active" id="view-zhouyi">
+  <section class="view" id="view-zhouyi">
     <div class="layout">
       <aside class="card panel">
         <div class="card-pad">
@@ -365,7 +365,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 (function () {
   /* ---- 安卓 App 内自动检查更新（仅 WebView 生效；网页/桌面版不弹） ---- */
   var UA = navigator.userAgent || '';
-  if (!/Android/i.test(UA) || !/\bwv\b/i.test(UA)) return;
+  if (!/YexuanApp\//.test(UA) && !(/Android/i.test(UA) && /\bwv\b/i.test(UA))) return;
   var CUR = '{{APP_VERSION}}';
   var API = 'https://yexuan-official.app.workbuddy.host/version.json?sharecode=CXJ5XZ5Y3A';
   var SKIP_KEY = 'yx_android_skip_update';

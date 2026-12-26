@@ -25,6 +25,12 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setTextZoom(100);
         s.setSupportMultipleWindows(false);
+        try {
+            String vn = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            s.setUserAgentString(s.getUserAgentString() + " YexuanApp/" + vn);
+        } catch (Exception e) {
+            s.setUserAgentString(s.getUserAgentString() + " YexuanApp/1");
+        }
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
