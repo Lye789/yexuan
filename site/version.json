@@ -1,7 +1,7 @@
 {
-  "version": "1.3.7",
+  "version": "1.3.8",
   "date": "2026-12-26",
-  "notes": "v1.3.7 修复：Windows 桌面版安装包内容与版本号错位问题（此前 1.3.5/1.3.6 桌面包内页面滞后一版）；桌面版 1.3.6 将自动更新到本版。功能与百签比例（上上 12 / 上 28 / 中 45 / 下 15）不变。",
+  "notes": "v1.3.8：百签全部随机洗牌重排；上上签固定落在 88、66、68、86、99、1、55、8、77、6（另补 18、98），上上签序号一律不含数字 4；上 28 / 中 45 / 下 15 随机分布。",
   "download": "https://yexuan-official.app.workbuddy.host/download/yexuan-win32-x64.zip?sharecode=CXJ5XZ5Y3A",
-  "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.7/yexuan-v1.3.7.apk"
+  "apk": "https://github.com/Lye789/yexuan/releases/download/android-v1.3.8/yexuan-v1.3.8.apk"
 }
